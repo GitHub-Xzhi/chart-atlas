@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统计图形全景图鉴 · 61 种图表</title>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#F8F6F1;color:#15171C;
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(20,22,30,.035) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:inherit}
+  ::selection{background:#DCE4FF}
+
+  /* ---------- Hero ---------- */
+  .hero{max-width:1340px;margin:0 auto;padding:60px 26px 26px;position:relative}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;color:#8B8578;text-transform:uppercase}
+  .kicker::before{content:"";width:22px;height:1px;background:#B9B2A3}
+  h1{font-size:clamp(30px,4.4vw,54px);line-height:1.08;margin:16px 0 14px;letter-spacing:-.015em;
+     font-family:"Iowan Old Style","Songti SC","SimSun",Georgia,serif;font-weight:700}
+  h1 em{font-style:normal;color:#2563EB}
+  .lede{max-width:700px;color:#5B5F69;font-size:15px;line-height:1.75;margin:0}
+  .stats{display:flex;gap:34px;margin-top:28px;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column;gap:2px}
+  .stat b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .stat span{font-size:11px;color:#8B8578;letter-spacing:.08em}
+
+  /* ---------- Sticky Nav ---------- */
+  .navbar{position:sticky;top:0;z-index:30;background:rgba(248,246,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #E7E3DA;border-top:1px solid #E7E3DA}
+  .navbar-inner{max-width:1340px;margin:0 auto;padding:10px 26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    border:1px solid #E2DED4;background:#FFFEFB;font-size:12px;color:#3A3D45;cursor:pointer;
+    transition:all .18s ease;white-space:nowrap;user-select:none;
+  }
+  .chip:hover{border-color:#C9C2B2;transform:translateY(-1px)}
+  .chip.on{background:#15171C;border-color:#15171C;color:#fff;box-shadow:0 6px 16px rgba(20,22,30,.18)}
+  .chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .chip span{display:inline}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid #E2DED4;background:#FFFEFB;border-radius:999px;padding:6px 14px;min-width:220px}
+  .search svg{width:14px;height:14px;flex:none;opacity:.5}
+  .search input{border:0;outline:0;background:transparent;font-size:12px;width:100%;color:#15171C;font-family:inherit}
+  .count{font-size:11px;color:#8B8578;white-space:nowrap}
+
+  /* ---------- Sections ---------- */
+  .section{max-width:1340px;margin:0 auto;padding:40px 26px 10px;scroll-margin-top:86px}
+  .section-head{display:flex;align-items:flex-start;gap:14px;padding-left:16px;border-left:4px solid var(--acc)}
+  .section-head .no{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.1em;padding-top:4px;font-variant-numeric:tabular-nums}
+  .section-head .titles{display:flex;flex-direction:column;gap:3px}
+  .section-head h2{margin:0;font-size:22px;letter-spacing:-.01em}
+  .section-head .en{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9A9487}
+  .section-intro{margin:10px 0 0;font-size:13px;color:#62666F;line-height:1.7;max-width:760px;padding-left:20px}
+  .section-count{margin-left:auto;font-size:11px;color:#9A9487;padding-top:6px;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:16px;margin-top:22px}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:#FFFEFB;border:1px solid #E7E3DA;border-radius:15px;padding:15px 15px 11px;
+    cursor:pointer;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s;
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .card::after{content:"";position:absolute;right:-40px;top:-40px;width:90px;height:90px;border-radius:50%;background:radial-gradient(var(--acc),transparent 70%);opacity:.07;pointer-events:none}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(22,24,32,.09);border-color:#D5CFC1}
+  .card-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .num{font-size:10px;color:#B4AE9F;font-variant-numeric:tabular-nums;letter-spacing:.06em;border:1px solid #EDE9DF;border-radius:5px;padding:2px 5px;flex:none}
+  .names{display:flex;flex-direction:column;min-width:0}
+  .cn{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .en{font-size:10px;color:#9A9487;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+  .desc{font-size:11.5px;line-height:1.6;color:#6B6F78;margin:2px 0 4px;min-height:36px}
+  .chart{width:100%;height:190px;margin:2px 0 6px}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+  .tag{font-size:10px;color:#7A7365;background:#F4F1E9;border-radius:5px;padding:2.5px 7px;line-height:1.3}
+  .tag.home{color:#2563EB;background:#EEF2FF}
+  .zoomhint{position:absolute;right:12px;bottom:10px;font-size:10px;color:#B4AE9F;opacity:0;transition:opacity .2s}
+  .card:hover .zoomhint{opacity:1}
+
+  /* ---------- Guide ---------- */
+  .guide{max-width:1340px;margin:52px auto 0;padding:0 26px}
+  .guide-box{background:#15171C;color:#F4F2EC;border-radius:20px;padding:34px 32px;position:relative;overflow:hidden}
+  .guide-box::before{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(#2563EB,transparent 65%);opacity:.22}
+  .guide-box h2{margin:0 0 6px;font-size:24px;font-family:"Iowan Old Style","Songti SC",serif}
+  .guide-box p{margin:0;color:#A7ABB5;font-size:13px;line-height:1.7}
+  .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:24px;position:relative}
+  .gcell{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.03)}
+  .gcell .q{font-size:11px;color:#8F96A3;letter-spacing:.08em;margin-bottom:6px}
+  .gcell .a{font-size:13px;font-weight:600;margin-bottom:4px}
+  .gcell .w{font-size:11px;color:#9AA0AC;line-height:1.6}
+
+  /* ---------- Extras ---------- */
+  .extras{max-width:1340px;margin:34px auto 0;padding:0 26px}
+  .extras h3{font-size:13px;letter-spacing:.06em;color:#6B6F78;margin:0 0 10px}
+  .extra-tags{display:flex;flex-wrap:wrap;gap:7px}
+  .extra-tags .tag{font-size:11px;padding:4px 9px;background:#FFFEFB;border:1px solid #E7E3DA}
+
+  footer{max-width:1340px;margin:0 auto;padding:44px 26px 60px;color:#9A9487;font-size:11.5px;line-height:1.8;border-top:1px solid #EDE9DF;margin-top:44px}
+  footer b{color:#6B6F78;font-weight:600}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.show{display:flex}
+  .mask{position:absolute;inset:0;background:rgba(18,20,26,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .mcard{position:relative;width:min(940px,94vw);max-height:90vh;overflow:auto;background:#FFFEFB;border-radius:20px;box-shadow:0 40px 100px rgba(10,12,20,.35);animation:pop .25s cubic-bezier(.2,.8,.3,1)}
+  @keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .mhead{padding:22px 26px 14px;border-bottom:1px solid #EDE9DF;display:flex;align-items:flex-start;gap:12px}
+  .mhead .names{flex:1}
+  .mhead .cn{font-size:22px;font-weight:700}
+  .mhead .en{font-size:11px;letter-spacing:.1em;margin-top:2px}
+  .mclose{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #E2DED4;background:#fff;cursor:pointer;font-size:15px;color:#6B6F78;line-height:1}
+  .mchart{height:380px;padding:14px 12px 0}
+  .mbody{padding:6px 26px 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mblk{background:#F7F5EF;border-radius:12px;padding:14px 16px}
+  .mblk .k{font-size:10px;letter-spacing:.12em;color:#9A9487;margin-bottom:6px}
+  .mblk .v{font-size:12.5px;line-height:1.75;color:#3A3D45}
+  .mblk.wide{grid-column:1/-1}
+  @media (max-width:680px){.mbody{grid-template-columns:1fr}.mchart{height:300px}}
+  @media (max-width:560px){
+    .hero{padding:40px 18px 20px}
+    .navbar-inner{padding:8px 18px}
+    .section{padding:30px 18px 6px}
+    .search{min-width:100%;margin-left:0;order:3}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <span class="kicker">Statistical Graphics Atlas · 2026</span>
+  <h1>统计图形<em>全景图鉴</em></h1>
+  <p class="lede">把"用哪张图"这件事一次讲清：61 种统计图形，按 7 类表达任务编排，每一种都配一张由 ECharts 实时渲染的示例，点开可看构成原理、适用场景与常见误用。</p>
+  <div class="stats">
+    <div class="stat"><b id="stat-charts">61</b><span>图形类型</span></div>
+    <div class="stat"><b>7</b><span>表达任务</span></div>
+    <div class="stat"><b>7</b><span>视觉编码</span></div>
+    <div class="stat"><b>100%</b><span>交互示例</span></div>
+  </div>
+</header>
+
+<!-- ===== Sticky Nav ===== -->
+<nav class="navbar">
+  <div class="navbar-inner" id="nav">
+    <button class="chip on" data-cat="all"><i style="background:#15171C"></i><span>全部</span></button>
+    <button class="chip" data-cat="compare"><i style="background:#2563EB"></i><span>比较与排序</span></button>
+    <button class="chip" data-cat="trend"><i style="background:#0EA5A5"></i><span>趋势与时间</span></button>
+    <button class="chip" data-cat="dist"><i style="background:#8B5CF6"></i><span>分布与离散</span></button>
+    <button class="chip" data-cat="comp"><i style="background:#F59E0B"></i><span>构成与占比</span></button>
+    <button class="chip" data-cat="rel"><i style="background:#E11D48"></i><span>关系与关联</span></button>
+    <button class="chip" data-cat="geo"><i style="background:#16A34A"></i><span>地理与空间</span></button>
+    <button class="chip" data-cat="flow"><i style="background:#475569"></i><span>流程与专业</span></button>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" placeholder="搜索：桑基图 / 分布 / sankey …" autocomplete="off">
+    </div>
+    <span class="count" id="count">61 种</span>
+  </div>
+</nav>
+
+<main id="content"></main>
+
+<!-- ===== 选型指南 ===== -->
+<section class="guide">
+  <div class="guide-box">
+    <h2>先问"要表达什么"，再决定"画什么"</h2>
+    <p>图形不是装饰。选型的第一步永远是确认表达任务，第二步才是挑形状与视觉编码。</p>
+    <div class="guide-grid">
+      <div class="gcell"><div class="q">我想说</div><div class="a">A 比 B 更高 / 更多</div><div class="w">比较类：柱状图、条形图、分组柱、哑铃图</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">这三年它一直在涨</div><div class="w">趋势类：折线图、面积图、河流图、K 线</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">大多数人集中在什么区间</div><div class="w">分布类：直方图、箱线图、小提琴图、密度图</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">整体由哪几块组成</div><div class="w">构成类：饼图、环形图、旭日图、矩形树图</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">X 越高 Y 是否也越高</div><div class="w">关系类：散点图、气泡图、热力图、平行坐标</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">哪个省 / 城市更严重</div><div class="w">地理类：分级设色地图、气泡地图、流向地图</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">项目卡在哪一步</div><div class="w">流程类：甘特图、漏斗图、瀑布图、桑基图</div></div>
+      <div class="gcell"><div class="q">我想说</div><div class="a">模型准不准、结果显著吗</div><div class="w">专业类：ROC、混淆矩阵、森林图、生存曲线</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 其他变体 ===== -->
+<section class="extras">
+  <h3>以下变体未单独出图（原理与同类图形一致）</h3>
+  <div class="extra-tags">
+    <span class="tag">词云 Word Cloud</span>
+    <span class="tag">双轴组合图 Dual Axis</span>
+    <span class="tag">堆叠条形图 Stacked Bar (H)</span>
+    <span class="tag">茎叶图 Stem-and-Leaf</span>
+    <span class="tag">Kagi 图</span>
+    <span class="tag">Renko 图</span>
+    <span class="tag">地平线图 Horizon Chart</span>
+    <span class="tag">圆环柱状图 Radial Bar</span>
+    <span class="tag">点阵地图 Dot Density Map</span>
+    <span class="tag">等值线图 Contour Map</span>
+    <span class="tag">三元相图 Ternary Plot</span>
+    <span class="tag">雷达柱状复合图</span>
+    <span class="tag">烛台成交量图</span>
+  </div>
+</section>
+
+<footer>
+  <b>使用说明</b><br>
+  本页所有图形由 ECharts 5 实时绘制，数据均为演示用示例数据，不代表真实统计结果。<br>
+  图形分类参考 Cleveland &amp; McGill 的视觉编码理论、Andrew Abela 的图表选型分类，以及 ECharts / Grammar of Graphics 的图形体系。<br>
+  点击任意卡片可查看大图与构成解读。图形名称沿用数据可视化领域的中英对照习惯。
+</footer>
+
+<!-- ===== Modal ===== -->
+<div class="modal" id="modal">
+  <div class="mask" data-close></div>
+  <div class="mcard">
+    <div class="mhead">
+      <div class="names"><span class="cn" id="m-cn">—</span><span class="en" id="m-en">—</span></div>
+      <button class="mclose" data-close>✕</button>
+    </div>
+    <div class="mchart" id="m-chart"></div>
+    <div class="mbody">
+      <div class="mblk"><div class="k">它是什么</div><div class="v" id="m-what">—</div></div>
+      <div class="mblk"><div class="k">什么时候用它</div><div class="v" id="m-scene">—</div></div>
+      <div class="mblk wide"><div class="k">怎么读 / 怎么画</div><div class="v" id="m-read">—</div></div>
+      <div class="mblk wide"><div class="k">常见误用</div><div class="v" id="m-avoid">—</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="assets/china-map.js"></script>
+<script>
+/* ============================================================
+   0. 基础配置与工具
+   ============================================================ */
+const P = ['#2563EB','#0EA5A5','#F59E0B','#EF4444','#8B5CF6','#16A34A','#06B6D4','#E11D48'];
+const CATS = [
+  {id:'compare', no:'01', name:'比较与排序',     en:'Comparison & Ranking',   accent:'#2563EB', intro:'同一时点上，谁高谁低、谁多谁少。核心视觉编码是长度、位置与面积，前提是类别数量可控。'},
+  {id:'trend',   no:'02', name:'趋势与时间',     en:'Trend over Time',        accent:'#0EA5A5', intro:'同一对象随时间怎样变化。核心是时间轴与斜率，读者关心的是方向、拐点与速度。'},
+  {id:'dist',    no:'03', name:'分布与离散',     en:'Distribution',           accent:'#8B5CF6', intro:'一组数据集中在哪、散得多开、有没有异常值。看的是形状、中心与尾部。'},
+  {id:'comp',    no:'04', name:'构成与占比',     en:'Composition',            accent:'#F59E0B', intro:'整体由哪些部分组成、各占多少。核心约束是"部分之和等于整体"，所以必须从 100% 出发。'},
+  {id:'rel',     no:'05', name:'关系与关联',     en:'Relationship',           accent:'#E11D48', intro:'变量之间是否相关、要素之间如何流动与连接。看的是相关性、路径与网络结构。'},
+  {id:'geo',     no:'06', name:'地理与空间',     en:'Geospatial',             accent:'#16A34A', intro:'数据落在真实地理空间上呈现什么格局。地图是底图，颜色与符号才是数据。'},
+  {id:'flow',    no:'07', name:'流程与专业分析', en:'Process & Professional', accent:'#475569', intro:'过程阶段、统计推断、模型评估与层级结构等专项表达，通常服务于分析与决策，而不是展示。'}
+];
+const CHARTS = [];
+
+const grid = (o) => Object.assign({left:8, right:14, top:28, bottom:8, containLabel:true}, o || {});
+const XCAT = (data, o) => Object.assign({
+  type:'category', data:data, boundaryGap:true,
+  axisTick:{show:false},
+  axisLine:{lineStyle:{color:'#D8D4CB'}},
+  axisLabel:{fontSize:10, color:'#6B7280', interval:0, margin:8}
+}, o || {});
+const YVAL = (o) => Object.assign({
+  type:'value', axisTick:{show:false}, axisLine:{show:false},
+  splitLine:{lineStyle:{color:'#EEEAE2', type:'dashed'}},
+  axisLabel:{fontSize:10, color:'#9CA3AF'}
+}, o || {});
+const TIP = (o) => Object.assign({
+  trigger:'axis', confine:true,
+  backgroundColor:'rgba(255,254,251,.97)', borderColor:'#E7E3DA', borderWidth:1,
+  textStyle:{color:'#15171C', fontSize:11},
+  extraCssText:'box-shadow:0 10px 28px rgba(20,22,30,.10);border-radius:9px;padding:8px 10px;'
+}, o || {});
+const TIPI = (o) => TIP(Object.assign({trigger:'item'}, o || {}));
+const LEG = (o) => Object.assign({
+  top:0, itemWidth:9, itemHeight:9, itemGap:9,
+  textStyle:{fontSize:10, color:'#6B7280'}
+}, o || {});
+
+/* ============================================================
+   1. 比较与排序
+   ============================================================ */
+CHARTS.push(
+{
+  id:'bar', cat:'compare', name:'柱状图', en:'Bar Chart',
+  tags:['长度编码','类别比较','最常用'],
+  desc:'用矩形的高度映射数值大小，是最不容易读错的比较图形。',
+  what:'以离散类别为横轴、数值为纵轴，用柱高表示数量。所有柱子共用同一条基线，因此可以直接比长短。',
+  scene:'类别数量少（一般 ≤ 12）、需要精确比较数值、读者要快速找出最大最小值时首选。',
+  read:'先排序再画，读者一眼就能看到排名；纵轴必须从 0 开始，否则柱高的比例关系会被扭曲。',
+  avoid:'类别超过 15 个应改横向条形图；不要用三维柱、不要用截断纵轴放大差异。',
+  opt: () => ({
+    grid: grid(), tooltip: TIP(),
+    xAxis: XCAT(['广州','深圳','杭州','成都','武汉','西安']),
+    yAxis: YVAL(),
+    series: [{ type:'bar', barWidth:'54%',
+      itemStyle:{ borderRadius:[5,5,0,0],
+        color:{type:'linear', x:0,y:0,x2:0,y2:1, colorStops:[{offset:0,color:'#5B8AF5'},{offset:1,color:'#2563EB'}]}},
+      data:[68,82,54,47,39,31] }]
+  })
+},
+{
+  id:'hbar', cat:'compare', name:'条形图（水平）', en:'Horizontal Bar',
+  tags:['长度编码','排名','长标签友好'],
+  desc:'把类别竖过来放，适合类别多、名字长的排名场景。',
+  what:'与柱状图同源，只是把类别轴转到纵向。数值轴横置后，长类别名可以完整显示。',
+  scene:'排行榜、渠道对比、国家/城市列表等类别多且标签长的场合。',
+  read:'从上到下按数值排序，天然形成排行榜；负值可以向左延伸，很适合表达盈亏。',
+  avoid:'类别很少时没必要横过来；排序方向要与读者习惯一致（一般大的在上）。',
+  opt: () => ({
+    grid: grid({left:6, right:28, top:14, bottom:6}),
+    tooltip: TIP(),
+    xAxis: YVAL({ axisLabel:{fontSize:9,color:'#9CA3AF'}, splitLine:{show:false} }),
+    yAxis: XCAT(['抖音','小红书','B 站','微博','知乎','贴吧','公众号','视频号'], { inverse:true, axisLabel:{fontSize:10, margin:6} }),
+    series: [{ type:'bar', barWidth:'55%',
+      itemStyle:{ borderRadius:[0,5,5,0], color:'#0EA5A5' },
+      label:{ show:true, position:'right', fontSize:9, color:'#8A8F99', formatter:'{c}' },
+      data:[92,78,64,51,43,29,22,15] }]
+  })
+},
+{
+  id:'grouped', cat:'compare', name:'分组柱状图', en:'Grouped Bar',
+  tags:['多系列','长度编码','同类别对比'],
+  desc:'同一类别下并排放几根柱子，比较多个系列之间的差异。',
+  what:'把类别再按系列拆分，每个类别并列若干柱。组内比较系列，组间比较类别。',
+  scene:'需要同时比较 2–4 个系列（如不同年份、不同渠道）在同一批类别上的表现。',
+  read:'先看组内谁高，再看组间整体水平；系列数超过 4 组就会开始拥挤。',
+  avoid:'系列太多时改堆叠或小倍数图；不要用分组柱表达"构成占比"，那是堆叠柱的活。',
+  opt: () => ({
+    grid: grid({top:32}), tooltip: TIP(), legend: LEG({data:['2023','2024','2025']}),
+    xAxis: XCAT(['手机','笔记本','平板','耳机']),
+    yAxis: YVAL(),
+    series: [
+      { name:'2023', type:'bar', barGap:'14%', barWidth:'20%', itemStyle:{borderRadius:[3,3,0,0], color:P[0]}, data:[62,48,35,28] },
+      { name:'2024', type:'bar', barWidth:'20%', itemStyle:{borderRadius:[3,3,0,0], color:P[1]}, data:[74,52,41,36] },
+      { name:'2025', type:'bar', barWidth:'20%', itemStyle:{borderRadius:[3,3,0,0], color:P[2]}, data:[88,60,39,49] }
+    ]
+  })
+},
+{
+  id:'stacked', cat:'compare', name:'堆叠柱状图', en:'Stacked Bar',
+  tags:['部分与整体','累计','构成'],
+  desc:'把子类堆在同一根柱子上，既看总量也看内部构成。',
+  what:'每根柱由多个系列首尾相接堆成，柱总高代表合计，段高代表分项。',
+  scene:'既要比较类别总量，又要看各类别内部结构（如各城市总销量与渠道构成）。',
+  read:'只能比较最底下一段的长度；上面的段起点不同，段长不可直接跨柱比较。',
+  avoid:'段数超过 4–5 段就难读；如果要比较各段本身，请改用分组柱或百分比堆叠。',
+  opt: () => ({
+    grid: grid({top:32}), tooltip: TIP(), legend: LEG({data:['线上','门店','分销']}),
+    xAxis: XCAT(['华东','华南','华北','西南','华中']),
+    yAxis: YVAL(),
+    series: [
+      { name:'线上', type:'bar', stack:'ch', barWidth:'46%', itemStyle:{color:P[0]}, data:[52,44,38,26,31] },
+      { name:'门店', type:'bar', stack:'ch', itemStyle:{color:P[1]}, data:[30,36,41,33,28] },
+      { name:'分销', type:'bar', stack:'ch', itemStyle:{color:P[2]}, data:[14,18,21,25,17] }
+    ]
+  })
+},
+{
+  id:'stacked100', cat:'compare', name:'百分比堆叠柱', en:'100% Stacked Bar',
+  tags:['构成','归一化','份额'],
+  desc:'把每一根柱都归一化到 100%，专心比较内部结构。',
+  what:'堆叠柱的归一化版本：只保留各段占比，柱高统一，差异全部体现在段长上。',
+  scene:'比较不同群体/时点的内部构成差异，而总量差异不是重点时。',
+  read:'每根柱总长都是 100%，段越长占比越高；横向比较同一颜色在不同柱中的长度。',
+  avoid:'样本量很小时百分比会失真；总量信息被抹掉，需要时另配一张总量图。',
+  opt: () => ({
+    grid: grid({top:32}), tooltip: TIP(), legend: LEG({data:['新客','复购','沉睡唤醒']}),
+    xAxis: XCAT(['1 月','2 月','3 月','4 月','5 月']),
+    yAxis: YVAL({ max:100, axisLabel:{formatter:'{value}%', fontSize:9} }),
+    series: [
+      { name:'新客', type:'bar', stack:'p', barWidth:'48%', itemStyle:{color:P[0]}, data:[46,42,35,32,28] },
+      { name:'复购', type:'bar', stack:'p', itemStyle:{color:P[1]}, data:[38,40,44,47,51] },
+      { name:'沉睡唤醒', type:'bar', stack:'p', itemStyle:{color:P[2]}, data:[16,18,21,21,21] }
+    ]
+  })
+},
+{
+  id:'dumbbell', cat:'compare', name:'哑铃图', en:'Dumbbell Chart',
+  tags:['两点对比','变化量','差值'],
+  desc:'两点之间连一条线，变化方向与幅度一目了然。',
+  what:'每个类别有两个数值（如改造前 / 后），用两点加一条连接线表示，线长就是差值。',
+  scene:'前后对比、实验组与对照组差异、两个时点的排名变化。',
+  read:'点在线左还是线右表示方向；线越长差异越大，比并排两根柱更容易看出"差多少"。',
+  avoid:'超过两组数值时不适合；点太密会重叠，需要留白。',
+  opt: () => ({
+    grid: grid({left:10, right:18, top:18, bottom:8}),
+    tooltip: TIP({trigger:'axis'}),
+    xAxis: YVAL({ min:40, max:100 }),
+    yAxis: XCAT(['A 组','B 组','C 组','D 组','E 组'], { inverse:true, axisLabel:{margin:8} }),
+    series: [
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true,
+        symbol:'none', lineStyle:{color:'#D5D9E2', width:3},
+        data:[ {coords:[[52,0],[84,0]]}, {coords:[[61,1],[70,1]]}, {coords:[[47,2],[88,2]]}, {coords:[[73,3],[79,3]]}, {coords:[[58,4],[66,4]]} ] },
+      { type:'scatter', symbolSize:11, itemStyle:{color:'#AEB6C4'}, silent:true,
+        data:[ [52,0],[61,1],[47,2],[73,3],[58,4] ] },
+      { type:'scatter', symbolSize:11, itemStyle:{color:P[0]}, silent:true,
+        data:[ [84,0],[70,1],[88,2],[79,3],[66,4] ] }
+    ]
+  })
+},
+{
+  id:'lollipop', cat:'compare', name:'棒棒糖图', en:'Lollipop Chart',
+  tags:['长度编码','低墨量','排名'],
+  desc:'细棍加圆点，信息量与柱状图相同但视觉更轻。',
+  what:'用一根细线代替整根柱，末端放一个圆点标记数值。本质仍是长度编码。',
+  scene:'类别较多、希望页面更轻量时；与柱状图可互换使用。',
+  read:'读圆点的横坐标位置，而不是棍子的长度；按值排序同样清晰。',
+  avoid:'不适合表达面积或体量感；打印灰度环境下圆点不如柱醒目。',
+  opt: () => ({
+    grid: grid({left:8, right:16, top:18, bottom:8}),
+    tooltip: TIP(),
+    xAxis: YVAL({ max:100 }),
+    yAxis: XCAT(['华南','华东','华北','西南','东北','西北'], { inverse:true, axisLabel:{margin:8} }),
+    series: [
+      { type:'bar', barWidth:2, silent:true, itemStyle:{color:'#DDE2EA'},
+        data:[86,79,64,58,42,27] },
+      { type:'scatter', symbolSize:12, itemStyle:{color:P[0], borderColor:'#fff', borderWidth:2},
+        data:[ [86,0],[79,1],[64,2],[58,3],[42,4],[27,5] ] }
+    ]
+  })
+},
+{
+  id:'bullet', cat:'compare', name:'子弹图', en:'Bullet Chart',
+  tags:['目标对比','KPI','仪表替代'],
+  desc:'在一根横条上同时显示实际值、目标值与区间带。',
+  what:'背景分档（差 / 中 / 好）作为参照带，前景细条是实际值，竖线是目标。三个信息共用一条轴。',
+  scene:'KPI 看板、目标达成度、同比环比考核，用它替代占用空间的仪表盘。',
+  read:'实际条越过目标线即达标；条落在哪一档背景区间，就是哪一档绩效。',
+  avoid:'一屏放太多子弹图会变成装饰；区间带的含义必须在图例里讲清楚。',
+  opt: () => ({
+    grid: grid({left:8, right:26, top:22, bottom:8}),
+    tooltip: TIP({ formatter:function(p){
+      const t=[96,70,88]; const it=p[0];
+      return it.name + '<br/>实际 ' + it.value + '｜目标 ' + t[it.dataIndex];
+    } }),
+    xAxis: YVAL({ max:120, axisLabel:{fontSize:9} }),
+    yAxis: XCAT(['营收','回款','满意度'], { inverse:true, axisLabel:{margin:8, fontSize:11} }),
+    series: [{
+      type:'bar', barWidth:15,
+      showBackground:true, backgroundStyle:{ color:'#EEF1F6', borderRadius:3 },
+      itemStyle:{ color:P[0], borderRadius:3 },
+      label:{ show:true, position:'right', fontSize:9, color:'#6B7280', formatter:'{c}' },
+      data:[78, 52, 91],
+      markLine:{ symbol:'none', silent:true,
+        lineStyle:{ color:'#F59E0B', type:'dashed', width:1.4 },
+        label:{ show:false },
+        data:[{ xAxis:96 },{ xAxis:70 },{ xAxis:88 }] }
+    }]
+  })
+},
+{
+  id:'radar', cat:'compare', name:'雷达图', en:'Radar Chart',
+  tags:['多维','轮廓比较','能力模型'],
+  desc:'多个维度围成一圈，用轮廓形状比较对象的长短板。',
+  what:'每个轴代表一个维度，同一对象在各轴上的点连成多边形，形状即"能力画像"。',
+  scene:'3–8 个维度的综合评估、能力模型、产品参数对比。',
+  read:'看形状的凹凸：越靠外越强；两个多边形重叠区域大，说明差异小。',
+  avoid:'维度超过 8 个会糊成一团；轴顺序会改变形状，不要拿它做精确排序。',
+  opt: () => ({
+    tooltip: TIPI(), legend: LEG({data:['团队 A','团队 B'], top:0, left:'center'}),
+    radar:{ center:['50%','55%'], radius:'66%',
+      indicator:[{name:'速度',max:100},{name:'质量',max:100},{name:'成本',max:100},{name:'创新',max:100},{name:'稳定',max:100},{name:'体验',max:100}],
+      axisName:{ fontSize:9, color:'#6B7280' },
+      splitLine:{ lineStyle:{ color:'#E7E3DA' } },
+      splitArea:{ areaStyle:{ color:['#FFFEFB','#FAF8F3'] } },
+      axisLine:{ lineStyle:{ color:'#E7E3DA' } } },
+    series:[{ type:'radar', symbolSize:4,
+      areaStyle:{ opacity:.18 },
+      data:[ {name:'团队 A', value:[82,74,68,90,71,86], itemStyle:{color:P[0]}},
+             {name:'团队 B', value:[66,88,80,62,84,70], itemStyle:{color:P[2]}} ] }]
+  })
+}
+);
+
+/* ============================================================
+   2. 趋势与时间
+   ============================================================ */
+CHARTS.push(
+{
+  id:'line', cat:'trend', name:'折线图', en:'Line Chart',
+  tags:['位置编码','时间序列','趋势'],
+  desc:'用线的斜率表达变化速度，是时间序列的默认选择。',
+  what:'把各时点数值连成线，横轴为时间，纵轴为数值。斜率=变化速度，折点=拐点。',
+  scene:'连续时间上的趋势观察、多对象走势对比、预测与实际值对照。',
+  read:'看方向、看拐点、看两条线的差距；平滑曲线会让拐点变模糊，分析场景建议用直线段。',
+  avoid:'时间点很少（<4）时用柱状图更准确；不要把不同量纲的序列塞进同一纵轴。',
+  opt: () => ({
+    grid: grid({top:30}), tooltip: TIP(), legend: LEG({data:['营收','成本']}),
+    xAxis: XCAT(['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'], { axisLabel:{fontSize:9, interval:1} }),
+    yAxis: YVAL(),
+    series: [
+      { name:'营收', type:'line', smooth:false, symbol:'circle', symbolSize:5, lineStyle:{width:2, color:P[0]}, itemStyle:{color:P[0]}, data:[42,48,55,61,58,66,74,79,83,88,92,98] },
+      { name:'成本', type:'line', smooth:false, symbol:'circle', symbolSize:5, lineStyle:{width:2, color:P[3]}, itemStyle:{color:P[3]}, data:[38,40,43,47,49,52,55,58,60,63,66,69] }
+    ]
+  })
+},
+{
+  id:'area', cat:'trend', name:'面积图', en:'Area Chart',
+  tags:['面积编码','趋势+总量','单系列'],
+  desc:'折线下方填充颜色，兼顾趋势与累计体量。',
+  what:'折线图加填充。填充面积让"体量"变得可感知，适合单系列强调规模。',
+  scene:'单一指标的规模变化，如月活、流量、销售额累计。',
+  read:'高度看数值、面积看体量；单系列时填充很有效，多系列叠加会互相遮挡。',
+  avoid:'多系列叠加必须用半透明；纵轴不从 0 开始时，面积比例会失真。',
+  opt: () => ({
+    grid: grid({top:18}), tooltip: TIP(),
+    xAxis: XCAT(['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'], { axisLabel:{fontSize:9, interval:1} }),
+    yAxis: YVAL(),
+    series: [{ type:'line', smooth:true, symbol:'none',
+      lineStyle:{ width:2, color:P[1] },
+      areaStyle:{ opacity:.2, color:'#0EA5A5' },
+      data:[128,140,155,168,160,182,205,220,231,246,258,290] }]
+  })
+},
+{
+  id:'stacked-area', cat:'trend', name:'堆叠面积图', en:'Stacked Area',
+  tags:['部分与整体','趋势','构成变化'],
+  desc:'多条面积叠起来，看总量走势与结构变化。',
+  what:'多个系列上下堆叠，最上层的轮廓即总量，每一层的厚度即分项。',
+  scene:'需要同时观察总量趋势和内部结构演变，如各渠道贡献的月度变化。',
+  read:'只看最上面那条轮廓的总量；中间各层因基线浮动，厚度不能直接横向比较。',
+  avoid:'层数超过 3–4 层会难以辨认；要比较各分项本身，请用多张小图（小倍数）。',
+  opt: () => ({
+    grid: grid({top:32}), tooltip: TIP(), legend: LEG({data:['自然增长','投放','裂变']}),
+    xAxis: XCAT(['1月','2月','3月','4月','5月','6月'], { axisLabel:{fontSize:10} }),
+    yAxis: YVAL(),
+    series: [
+      { name:'自然增长', type:'line', stack:'t', symbol:'none', smooth:true, lineStyle:{width:1.5,color:P[0]}, areaStyle:{opacity:.62, color:P[0]}, data:[30,34,38,42,45,48] },
+      { name:'投放', type:'line', stack:'t', symbol:'none', smooth:true, lineStyle:{width:1.5,color:P[2]}, areaStyle:{opacity:.62, color:P[2]}, data:[12,18,24,28,33,37] },
+      { name:'裂变', type:'line', stack:'t', symbol:'none', smooth:true, lineStyle:{width:1.5,color:P[1]}, areaStyle:{opacity:.62, color:P[1]}, data:[6,9,11,14,16,19] }
+    ]
+  })
+},
+{
+  id:'stream', cat:'trend', name:'河流图 / 主题河流', en:'Streamgraph',
+  tags:['形状偏移','构成趋势','叙事'],
+  desc:'以中轴为基线左右摆动的堆叠面积，强调结构此消彼长。',
+  what:'堆叠面积图的变体，基线不是直的而是被优化成平滑曲线，各层像河流一样此消彼长。',
+  scene:'展示多个主题在时间上的兴衰更替，常见于舆情、内容品类、话题热度。',
+  read:'看各层的厚度变化与出现/消失；整体轮廓不表示总量。',
+  avoid:'不适合精确读数；层太多会糊，且基线摆动会误导"总量"判断。',
+  opt: () => ({
+    tooltip: TIP(),
+    color: [P[0], P[1], P[2], P[3], P[4]],
+    singleAxis:{ type:'time', top:22, bottom:20, left:10, right:16,
+      axisLabel:{ fontSize:9, color:'#6B7280', hideOverlap:true,
+        formatter:function(v){ return ['周日','周一','周二','周三','周四','周五','周六'][new Date(v).getDay()]; } },
+      axisLine:{lineStyle:{color:'#D8D4CB'}} },
+    series:[{
+      type:'themeRiver', label:{show:false},
+      itemStyle:{opacity:.82, borderWidth:0},
+      emphasis:{itemStyle:{opacity:1}},
+      data:[
+        ['2025-06-02',32,'短视频'],['2025-06-03',36,'短视频'],['2025-06-04',41,'短视频'],['2025-06-05',38,'短视频'],['2025-06-06',44,'短视频'],['2025-06-07',52,'短视频'],['2025-06-08',49,'短视频'],
+        ['2025-06-02',26,'图文'],['2025-06-03',24,'图文'],['2025-06-04',22,'图文'],['2025-06-05',21,'图文'],['2025-06-06',19,'图文'],['2025-06-07',17,'图文'],['2025-06-08',18,'图文'],
+        ['2025-06-02',14,'直播'],['2025-06-03',15,'直播'],['2025-06-04',17,'直播'],['2025-06-05',19,'直播'],['2025-06-06',22,'直播'],['2025-06-07',26,'直播'],['2025-06-08',28,'直播'],
+        ['2025-06-02',9,'音频'],['2025-06-03',9,'音频'],['2025-06-04',8,'音频'],['2025-06-05',9,'音频'],['2025-06-06',10,'音频'],['2025-06-07',12,'音频'],['2025-06-08',11,'音频']
+      ]
+    }]
+  })
+},
+{
+  id:'step', cat:'trend', name:'阶梯图', en:'Step Line',
+  tags:['离散变化','即时跳变','状态'],
+  desc:'数值只在事件发生时跳变，中间保持水平。',
+  what:'折线的一种，相邻点之间不插值，而是画成水平段+垂直跳变，强调"突变"而非"渐变"。',
+  scene:'价格调整、库存变化、利率、版本发布等离散事件型时间序列。',
+  read:'每一段平台代表一个稳定状态，竖线代表事件发生的时刻。',
+  avoid:'连续渐变的过程用阶梯图会显得突兀，此时用普通折线。',
+  opt: () => ({
+    grid: grid({top:18}), tooltip: TIP(),
+    xAxis: XCAT(['1月','2月','3月','4月','5月','6月','7月','8月'], { axisLabel:{fontSize:10} }),
+    yAxis: YVAL(),
+    series: [{ type:'line', step:'end', symbol:'circle', symbolSize:6,
+      lineStyle:{width:2, color:P[4]}, itemStyle:{color:P[4]},
+      data:[29,29,35,35,35,42,42,49] }]
+  })
+},
+{
+  id:'candle', cat:'trend', name:'K 线图', en:'Candlestick',
+  tags:['开高低收','金融','波动'],
+  desc:'一根蜡烛同时表达开盘、收盘、最高、最低四个价格。',
+  what:'实体表示开盘与收盘（颜色区分涨跌），上下影线表示当期最高与最低价。',
+  scene:'股票、期货、汇率、加密货币等金融时间序列，或任何需要"区间+方向"的场合。',
+  read:'实体越长波动越大；上影线长说明冲高回落，下影线长说明探底回升。',
+  avoid:'非金融场景慎用，读者门槛高；蜡烛数量过多时要配合缩放交互。',
+  opt: () => {
+    const d = []; let price = 100;
+    for (let i=0;i<26;i++){
+      const open = price;
+      const close = open + Math.sin(i*1.9)*7 + Math.cos(i*0.7)*4;
+      const low = Math.min(open, close) - 3 - Math.abs(Math.sin(i))*3;
+      const high = Math.max(open, close) + 3 + Math.abs(Math.cos(i))*3;
+      price = close; d.push([open, close, low, high]);
+    }
+    return {
+      grid: grid({top:16, bottom:12}), tooltip: TIP(),
+      xAxis: XCAT(d.map((_,i)=> i%3===0 ? ('D'+(i+1)) : ''), { axisLabel:{fontSize:9} }),
+      yAxis: YVAL({ scale:true }),
+      series: [{ type:'candlestick', barWidth:'58%',
+        itemStyle:{ color:'#EF4444', color0:'#10B981', borderColor:'#EF4444', borderColor0:'#10B981' },
+        data:d }]
+    };
+  }
+},
+{
+  id:'slope', cat:'trend', name:'斜率图', en:'Slope Chart',
+  tags:['两点对比','排名变化','极简'],
+  desc:'只有两个时间点，用连线斜率表示增减与幅度。',
+  what:'左右两条竖轴代表两个时点，同一对象用直线连接，斜率即变化。',
+  scene:'前后两期对比（如年初 vs 年末），对象数量不多、重点是方向和幅度时。',
+  read:'上坡=增长、下坡=下降，线越陡变化越大；线交叉表示排名互换。',
+  avoid:'超过两个时间点就不适用；对象太多时线会缠绕。',
+  opt: () => ({
+    grid: grid({left:14, right:26, top:18, bottom:10}),
+    tooltip: TIP({trigger:'axis'}),
+    xAxis: XCAT(['2024','2025'], { boundaryGap:true, axisLabel:{fontSize:11, color:'#6B7280'}, axisLine:{show:false}, axisTick:{show:false} }),
+    yAxis: YVAL({ min:0, max:100, axisLabel:{show:false}, splitLine:{show:false}, axisLine:{show:false} }),
+    series: [
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:['circle','circle'], symbolSize:7,
+        lineStyle:{width:2, opacity:.85}, data:[{coords:[[0,32],[1,78]], lineStyle:{color:P[0]}}], label:{show:false} },
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:['circle','circle'], symbolSize:7,
+        lineStyle:{width:2, opacity:.85}, data:[{coords:[[0,66],[1,46]], lineStyle:{color:P[3]}}], label:{show:false} },
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:['circle','circle'], symbolSize:7,
+        lineStyle:{width:2, opacity:.85}, data:[{coords:[[0,52],[1,60]], lineStyle:{color:P[4]}}], label:{show:false} },
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:['circle','circle'], symbolSize:7,
+        lineStyle:{width:2, opacity:.85}, data:[{coords:[[0,84],[1,88]], lineStyle:{color:P[2]}}], label:{show:false} },
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:['circle','circle'], symbolSize:7,
+        lineStyle:{width:2, opacity:.85}, data:[{coords:[[0,22],[1,31]], lineStyle:{color:P[1]}}], label:{show:false} }
+    ]
+  })
+},
+{
+  id:'bump', cat:'trend', name:'凹凸图 / 排名图', en:'Bump Chart',
+  tags:['排名变化','多期','交叉'],
+  desc:'只关心名次，用交叉的线追踪谁超过了谁。',
+  what:'纵轴是名次（1 在顶部），横轴是时间，每个对象一条线；线交叉即名次互换。',
+  scene:'多期排行榜变化，如 App 榜单、球队排名、品类份额名次。',
+  read:'线向上=名次上升；交叉点就是"超车"发生的时刻。',
+  avoid:'不表达绝对数值；名次并列时需要用点重叠或偏移处理。',
+  opt: () => ({
+    grid: grid({left:10, right:20, top:18, bottom:12}),
+    tooltip: TIP({trigger:'axis'}),
+    xAxis: XCAT(['Q1','Q2','Q3','Q4','Q5'], { axisLabel:{fontSize:10} }),
+    yAxis: YVAL({ inverse:true, min:0, max:6, interval:1, splitLine:{show:true, lineStyle:{color:'#F0ECE3'}}, axisLabel:{formatter:(v)=> (v>=1&&v<=5)? ('第'+v+'名') : '', fontSize:8, color:'#9CA3AF'} }),
+    series: [
+      { type:'line', symbol:'circle', symbolSize:7, lineStyle:{width:2, color:P[0]}, itemStyle:{color:P[0]}, data:[1,2,3,2,1] },
+      { type:'line', symbol:'circle', symbolSize:7, lineStyle:{width:2, color:P[1]}, itemStyle:{color:P[1]}, data:[2,1,2,1,2] },
+      { type:'line', symbol:'circle', symbolSize:7, lineStyle:{width:2, color:P[2]}, itemStyle:{color:P[2]}, data:[3,3,1,4,3] },
+      { type:'line', symbol:'circle', symbolSize:7, lineStyle:{width:2, color:P[3]}, itemStyle:{color:P[3]}, data:[4,4,4,3,4] },
+      { type:'line', symbol:'circle', symbolSize:7, lineStyle:{width:2, color:P[5]}, itemStyle:{color:P[5]}, data:[5,5,5,5,5] }
+    ]
+  })
+},
+{
+  id:'calendar', cat:'trend', name:'日历热力图', en:'Calendar Heatmap',
+  tags:['日历','强度','周期规律'],
+  desc:'把每天排成日历格，用颜色深浅表达当天的强度。',
+  what:'以日历为坐标系的热力图，每格一天，颜色映射数值，能看出周内/月内周期规律。',
+  scene:'日活、打卡、订单量、网站流量等"按天"指标的长期观察。',
+  read:'颜色越深值越高；连续深色是高峰期，空格是缺失或零。',
+  avoid:'天数太多时格子会很小；颜色分档不宜超过 5 级，否则无法区分。',
+  opt: () => {
+    const data = [];
+    for (let i=1;i<=30;i++){
+      const v = Math.round(3 + 4*Math.abs(Math.sin(i*0.9)) + (i%7===0||i%7===6 ? 2 : 0));
+      data.push(['2025-06-'+String(i).padStart(2,'0'), v]);
+    }
+    return {
+      tooltip: TIPI(),
+      calendar:{ range:'2025-06', cellSize:['auto',16], top:24, left:26, right:10, bottom:8,
+        splitLine:{show:false}, itemStyle:{ color:'#F4F2EC', borderWidth:2, borderColor:'#FFFEFB' },
+        yearLabel:{show:false}, monthLabel:{show:true, fontSize:10, color:'#6B7280', nameMap:'ZH'},
+        dayLabel:{fontSize:8, color:'#9CA3AF', firstDay:1, nameMap:'ZH'} },
+      visualMap:{ min:0, max:9, show:false, inRange:{ color:['#EFF3FF','#B9CDFB','#5B8AF5','#1D4ED8'] } },
+      series:[{ type:'heatmap', coordinateSystem:'calendar', data:data, itemStyle:{borderRadius:3} }]
+    };
+  }
+}
+);
+/* ============================================================
+   3. 分布与离散
+   ============================================================ */
+CHARTS.push(
+{
+  id:'histogram', cat:'dist', name:'直方图', en:'Histogram',
+  tags:['频数分布','分箱','形状'],
+  desc:'把连续数据切成若干区间，用柱高表示落在这个区间的频数。',
+  what:'横轴是连续数值的分箱（bin），纵轴是频数或频率密度，柱与柱之间没有间隙。',
+  scene:'观察一组连续变量的分布形状：单峰/双峰、偏态、尾部厚度。',
+  read:'看峰在哪（集中趋势）、看宽度（离散程度）、看是否有多峰或长尾。',
+  avoid:'分箱数量会改变形状，需固定规则；不要把直方图当柱状图去比较具体类别。',
+  opt: () => ({
+    grid: grid(), tooltip: TIP(),
+    xAxis: XCAT(['0-10','10-20','20-30','30-40','40-50','50-60','60-70','70-80','80-90','90-100'], { axisLabel:{fontSize:8.5, interval:1} }),
+    yAxis: YVAL(),
+    series: [{ type:'bar', barCategoryGap:'2%', barWidth:'100%',
+      itemStyle:{ color:'#8B5CF6', borderRadius:[3,3,0,0] },
+      data:[4,11,26,48,72,61,38,19,9,4] }]
+  })
+},
+{
+  id:'boxplot', cat:'dist', name:'箱线图', en:'Box Plot',
+  tags:['五数概括','异常值','稳健'],
+  desc:'用五个统计量概括一组数据，还能标出离群点。',
+  what:'箱体从 Q1 到 Q3（含中间 50% 的数据），中线是中位数，须线延伸到非异常范围内的最远点。',
+  scene:'比较多组数据的分布与离散程度、发现异常值，样本量较大且不服从正态时尤其好用。',
+  read:'箱体越扁越集中；中位线偏向哪边说明偏态；须线外的点就是异常值。',
+  avoid:'样本量太小（<10）时五数概括不稳定；读者不熟悉时要配注释说明箱体含义。',
+  opt: () => ({
+    grid: grid({top:16}), tooltip: TIPI(),
+    xAxis: XCAT(['A 班','B 班','C 班','D 班','E 班'], { axisLabel:{fontSize:10} }),
+    yAxis: YVAL({ min:20, max:100 }),
+    series: [{ type:'boxplot', barWidth:'36%',
+      itemStyle:{ color:'#FFFEFB', borderColor:'#8B5CF6', borderWidth:1.5 },
+      data:[
+        [34,48,62,74,92],
+        [28,42,55,68,86],
+        [40,58,72,80,96],
+        [24,36,47,58,70],
+        [30,50,66,78,88]
+      ],
+      markPoint:{ symbolSize:5, itemStyle:{color:'#EF4444'}, data:[{coord:[0,15]},{coord:[3,95]}] } }]
+  })
+},
+{
+  id:'violin', cat:'dist', name:'小提琴图', en:'Violin Plot',
+  tags:['密度轮廓','分布形状','箱线升级'],
+  desc:'箱线图加密度轮廓，能同时看到统计量与分布形状。',
+  what:'左右对称的轮廓是核密度估计，内部可叠加箱线或中位线。宽度越大，说明该数值附近的数据越密集。',
+  scene:'比较 3–8 组数据的完整分布形状，尤其是多峰、偏态这类箱线图看不出的特征。',
+  read:'看"肚子"在哪（众数区）、有几处鼓包（多峰）、尾部粗细；宽度不是样本量。',
+  avoid:'样本量小于 30 时轮廓不可靠；颜色过深会挡住内部箱线。',
+  opt: () => {
+    const cats = ['A 组','B 组','C 组','D 组'];
+    const prm = [[54,8],[63,11],[48,6],[58,9]];
+    const shapes = cats.map(function(c,i){
+      const arr = [];
+      for (let t=-3; t<=3.0001; t+=0.3){
+        arr.push([i, prm[i][0] + t*prm[i][1]*0.95, Math.exp(-t*t/2)]);
+      }
+      return arr;
+    });
+    return {
+      grid: grid(), tooltip: TIP(),
+      xAxis: XCAT(cats, { axisLabel:{fontSize:10, color:'#6B7280'} }),
+      yAxis: YVAL({ min:15, max:95 }),
+      series: [{
+        type:'custom', silent:true,
+        renderItem: function(params, api){
+          const pts = shapes[params.dataIndex];
+          const left = [], right = [];
+          pts.forEach(function(p){
+            const xy = api.coord([p[0], p[1]]);
+            const w = p[2]*24 + 3;
+            left.push([xy[0]-w, xy[1]]);
+            right.push([xy[0]+w, xy[1]]);
+          });
+          const poly = left.concat(right.reverse());
+          const mid = api.coord([params.dataIndex, prm[params.dataIndex][0]]);
+          return {
+            type:'group',
+            children:[
+              { type:'polygon', shape:{points:poly}, style:{ fill:'rgba(139,92,246,.22)', stroke:'#8B5CF6', lineWidth:1 } },
+              { type:'line', shape:{x1:mid[0]-16, y1:mid[1], x2:mid[0]+16, y2:mid[1]}, style:{ stroke:'#6D28D9', lineWidth:2 } }
+            ]
+          };
+        },
+        data: cats.map(function(c,i){ return { value:[i, prm[i][0]] }; }),
+        encode:{ x:0, y:1 }
+      }]
+    };
+  }
+},
+{
+  id:'strip', cat:'dist', name:'条带图 / 蜂群图', en:'Strip & Swarm Plot',
+  tags:['原始数据','抖动','小样本'],
+  desc:'把每一个观测点都画出来，用抖动避免重叠。',
+  what:'一维散点沿类别轴展开，数值方向为纵轴；点密集处通过横向抖动（jitter）错开。',
+  scene:'样本量不大（每组 10–40 个）时展示原始分布，比箱线图更诚实。',
+  read:'每个点就是一个观测；点的疏密反映密度，离群点无处藏身。',
+  avoid:'样本量很大时点会糊成一片；抖动幅度过大会改变读者对数值的判断。',
+  opt: () => {
+    const groups = [[42,48,51,55,58,61,63,66,69,72,74,78],[30,35,38,42,46,49,53,57,61,66,70,76],[55,58,60,62,65,68,70,73,75,78,82,86]];
+    const data = [];
+    groups.forEach(function(g, gi){
+      g.forEach(function(v, vi){
+        data.push([gi + ((vi%5)-2)*0.11, v]);
+      });
+    });
+    return {
+      grid: grid(), tooltip: TIPI(),
+      xAxis: XCAT(['低绩效','中绩效','高绩效'], { axisLabel:{fontSize:10} }),
+      yAxis: YVAL({ min:20, max:95 }),
+      series: [{ type:'scatter', symbolSize:6.5,
+        itemStyle:{ color:'#8B5CF6', opacity:.75 },
+        data:data,
+        markLine:{ symbol:'none', silent:true, lineStyle:{color:'#C4B5FD', type:'dashed', width:1.2},
+          label:{show:false}, data:[{type:'average'}] } }]
+    };
+  }
+},
+{
+  id:'density', cat:'dist', name:'密度图（KDE）', en:'Density Plot',
+  tags:['核密度','平滑','比较形状'],
+  desc:'把直方图平滑成曲线，更适合比较两组分布。',
+  what:'用核密度估计把每个观测点抹成一个核函数再叠加，得到平滑的概率密度曲线。',
+  scene:'比较两组或多组连续变量的分布形状，尤其是分布重叠程度。',
+  read:'曲线下的面积总和为 1；峰越高说明数据越集中，重叠区域表示两组相似程度。',
+  avoid:'平滑带宽（bandwidth）会显著改变形状，跨图比较时必须用同一带宽。',
+  opt: () => {
+    const gauss = function(x, mu, sd){
+      return Math.exp(-0.5*Math.pow((x-mu)/sd,2)) / (sd*Math.sqrt(2*Math.PI));
+    };
+    const xs = [];
+    for (let x=20; x<=80; x+=1.5) xs.push(x);
+    return {
+      grid: grid({top:26}), tooltip: TIP(), legend: LEG({data:['对照组','实验组'], top:0}),
+      xAxis: YVAL({ min:20, max:80, splitLine:{show:true} }),
+      yAxis: YVAL({ axisLabel:{show:false}, splitLine:{show:false} }),
+      series: [
+        { name:'对照组', type:'line', smooth:true, symbol:'none', lineStyle:{width:2, color:P[1]},
+          areaStyle:{opacity:.16, color:P[1]},
+          data: xs.map(function(x){ return [x, gauss(x, 48, 9)]; }) },
+        { name:'实验组', type:'line', smooth:true, symbol:'none', lineStyle:{width:2, color:P[0]},
+          areaStyle:{opacity:.16, color:P[0]},
+          data: xs.map(function(x){ return [x, gauss(x, 58, 7.5)]; }) }
+      ]
+    };
+  }
+},
+{
+  id:'qq', cat:'dist', name:'Q-Q 图', en:'Quantile-Quantile Plot',
+  tags:['正态性检验','分位数','诊断'],
+  desc:'把样本分位数与理论分位数对照，检验是否服从某分布。',
+  what:'横轴是理论分布的分位数，纵轴是样本分位数；若样本来自该分布，点应落在一条直线上。',
+  scene:'做 t 检验、线性回归前检查正态性，或比较两种分布的形状差异。',
+  read:'点贴近直线=符合假设；两端偏离成 S 形=尾部更厚；整体弯曲=偏态。',
+  avoid:'样本量小时判断不可靠；它只能提示"不像"，不能证明"像"。',
+  opt: () => {
+    const pts = [];
+    for (let i=0;i<34;i++){
+      const q = -3 + i*(6/33);
+      pts.push([q, q*1.12 + Math.sin(i*2.1)*0.24 + (Math.abs(q)>2 ? Math.sign(q)*0.18 : 0)]);
+    }
+    return {
+      grid: grid(), tooltip: TIPI(),
+      xAxis: YVAL({ name:'理论分位数', nameGap:22, nameTextStyle:{fontSize:9}, min:-3.2, max:3.2, splitLine:{show:true} }),
+      yAxis: YVAL({ name:'样本分位数', nameGap:22, nameTextStyle:{fontSize:9}, min:-4, max:4 }),
+      series: [
+        { type:'line', symbol:'none', silent:true, lineStyle:{color:'#D8D4CB', type:'dashed', width:1.5},
+          data:[[-3.1,-3.47],[3.1,3.47]] },
+        { type:'scatter', symbolSize:6, itemStyle:{color:'#8B5CF6'}, data:pts }
+      ]
+    };
+  }
+},
+{
+  id:'ridge', cat:'dist', name:'山脊图', en:'Ridgeline Plot',
+  tags:['多组密度','错位排列','层叠'],
+  desc:'把多组密度曲线沿纵向错开排列，像一层层山脊。',
+  what:'每组数据一条密度曲线，共用横轴、纵向逐层偏移。适合组数较多时的分布比较。',
+  scene:'比较很多组（10+）的分布，如各月气温、各城市房价、各版本耗时。',
+  read:'每条山脊的峰位置是中位数所在；山脊是否重叠表示两组分布是否相似。',
+  avoid:'层数太多需要压缩高度；横向比较不同层的高度没有意义（高度是缩放过的）。',
+  opt: () => {
+    const gauss = function(x, mu, sd){
+      return Math.exp(-0.5*Math.pow((x-mu)/sd,2)) / (sd*Math.sqrt(2*Math.PI));
+    };
+    const rows = [[46,8],[52,6],[58,9],[63,7],[70,10]];
+    const names = ['2019','2021','2022','2023','2025'];
+    const xs = [];
+    for (let x=20;x<=90;x+=2) xs.push(x);
+    const series = rows.map(function(r, i){
+      return {
+        name:names[i], type:'line', smooth:true, symbol:'none', silent:true,
+        lineStyle:{ width:1.4, color:P[i%P.length], opacity:.9 },
+        areaStyle:{ opacity:.35, color:P[i%P.length] },
+        data: xs.map(function(x){ return [x, i*0.95 + gauss(x, r[0], r[1])*22]; })
+      };
+    });
+    return {
+      grid: grid({left:8, right:16, top:10, bottom:8}),
+      tooltip: TIP({trigger:'axis'}),
+      xAxis: YVAL({ min:20, max:90, splitLine:{show:true} }),
+      yAxis: YVAL({ min:-0.3, max:4.9, axisLabel:{show:false}, splitLine:{show:false} }),
+      series: series
+    };
+  }
+},
+{
+  id:'hexbin', cat:'dist', name:'六边形分箱图', en:'Hexbin Plot',
+  tags:['二维密度','大数据量','防遮挡'],
+  desc:'把平面切成六边形网格，用颜色/大小表示每格内的点数。',
+  what:'散点过多时，用六边形网格聚合：每个六边形代表一个区域内的样本计数。',
+  scene:'上万级散点的二维分布观察，如地理坐标、价格-销量关系。',
+  read:'格子越亮/越大表示点越密集；空白区域说明没有样本。',
+  avoid:'格子尺寸是人为参数，会改变视觉结论；它不显示单个点的精确位置。',
+  opt: () => {
+    const data = [];
+    for (let i=0;i<120;i++){
+      const cx = 30 + ((i*7)%44);
+      const cy = 32 + ((i*11)%40);
+      const cnt = 1 + (i%4);
+      data.push([cx, cy, cnt]);
+    }
+    return {
+      grid: grid({top:14}), tooltip: TIPI(),
+      xAxis: YVAL({ min:15, max:90, splitLine:{show:false}, axisLine:{lineStyle:{color:'#D8D4CB'}} }),
+      yAxis: YVAL({ min:15, max:90, splitLine:{show:false}, axisLine:{lineStyle:{color:'#D8D4CB'}} }),
+      visualMap:{ show:false, min:1, max:4, inRange:{ color:['#EDE9FE','#A78BFA','#6D28D9'] } },
+      series: [{ type:'scatter', symbol:'hexagon',
+        symbolSize: function(val){ return 5 + val[2]*1.6; },
+        data:data, itemStyle:{ opacity:.8 } }]
+    };
+  }
+},
+{
+  id:'dotplot', cat:'dist', name:'点图（Cleveland）', en:'Dot Plot',
+  tags:['位置编码','低墨量','精确比较'],
+  desc:'只画点不画柱，用位置表达数值，是墨水量最低的比较方式。',
+  what:'每个类别一个点，落在一根水平数值轴上；可以按值排序，也可以加一条参考线。',
+  scene:'类别不多、需要精确比较数值，又不想让页面太"重"时。',
+  read:'直接看点落在数轴的哪个位置；加点标签比柱状图更省空间。',
+  avoid:'点太小会看不清；没有基线时读者对"零"的感知较弱。',
+  opt: () => ({
+    grid: grid({left:8, right:20, top:18, bottom:8}),
+    tooltip: TIP(),
+    xAxis: YVAL({ min:0, max:100, splitLine:{show:true} }),
+    yAxis: XCAT(['渠道 A','渠道 B','渠道 C','渠道 D','渠道 E'], { inverse:true, axisLabel:{margin:8, fontSize:10.5} }),
+    series: [{ type:'scatter', symbolSize:13,
+      itemStyle:{ color:'#8B5CF6', borderColor:'#fff', borderWidth:2 },
+      label:{ show:true, position:'right', fontSize:9.5, color:'#6B7280', formatter:'{c}' },
+      data:[[82,0],[74,1],[67,2],[51,3],[38,4]] }]
+  })
+}
+);
+
+/* ============================================================
+   4. 构成与占比
+   ============================================================ */
+CHARTS.push(
+{
+  id:'pie', cat:'comp', name:'饼图', en:'Pie Chart',
+  tags:['角度编码','占比','少分类'],
+  desc:'用扇形角度表示占比，适合"一共就这几块"的简单构成。',
+  what:'整个圆代表 100%，每个扇形角度与占比成正比。',
+  scene:'3–5 个类别、只关心"各占多少"、不需要精确比较时。',
+  read:'看扇形大小与标签百分比；超过 5 块后，相邻扇形角度很难分辨。',
+  avoid:'人眼不擅长比较角度，精确排序请用条形图；不要用 3D 饼图、不要做多层饼。',
+  opt: () => ({
+    tooltip: TIPI(),
+    legend: LEG({ top:'auto', bottom:0, left:'center', itemGap:8 }),
+    series: [{ type:'pie', radius:'58%', center:['50%','44%'],
+      itemStyle:{ borderColor:'#FFFEFB', borderWidth:2 },
+      label:{ position:'inside', fontSize:10, color:'#fff', fontWeight:600, formatter:'{d}%' },
+      labelLine:{ show:false },
+      data:[
+        {name:'内容订阅', value:32},
+        {name:'广告', value:26},
+        {name:'电商', value:21},
+        {name:'增值服务', value:14},
+        {name:'其他', value:7}
+      ] }]
+  })
+},
+{
+  id:'donut', cat:'comp', name:'环形图', en:'Donut Chart',
+  tags:['角度编码','中心留白','占比'],
+  desc:'中间挖空的饼图，中心可以放总量或关键指标。',
+  what:'与饼图等价，但中心留白能承载一个核心数字，视觉上也更轻。',
+  scene:'看板上的占比展示，同时需要在中心强调总数或转化率时。',
+  read:'读法与饼图相同；中心数字是总量或核心指标，不是自动计算的结果。',
+  avoid:'中心数字必须与扇形数据口径一致，否则会误导；扇形仍不宜超过 6 块。',
+  opt: () => ({
+    tooltip: TIPI(),
+    graphic:[
+      { type:'text', left:'center', top:'36%', style:{ text:'128', fill:'#15171C', fontSize:22, fontWeight:700, textAlign:'center' } },
+      { type:'text', left:'center', top:'49%', style:{ text:'总订单（万）', fill:'#9A9487', fontSize:9.5, textAlign:'center' } }
+    ],
+    series: [{ type:'pie', radius:['34%','62%'], center:['50%','48%'],
+      itemStyle:{ borderColor:'#FFFEFB', borderWidth:3, borderRadius:6 },
+      label:{ show:false },
+      data:[
+        {name:'App', value:44},
+        {name:'小程序', value:28},
+        {name:'H5', value:18},
+        {name:'其他', value:10}
+      ] }]
+  })
+},
+{
+  id:'rose', cat:'comp', name:'玫瑰图', en:'Nightingale Rose',
+  tags:['半径编码','角度','南丁格尔'],
+  desc:'用扇形半径而不是角度表示数值，适合数值差异较大的占比。',
+  what:'所有扇形角度相同，用半径长度映射数值。分为"半径模式"和"面积模式"。',
+  scene:'类别数值差异大、饼图难以分辨时；也常用于带美感的展示型页面。',
+  read:'半径越长值越大；因为面积是半径的平方，读者容易高估长半径的扇形。',
+  avoid:'不适合精确比较；面积模式比半径模式更接近人的感知。',
+  opt: () => ({
+    tooltip: TIPI(),
+    legend: LEG({ top:'auto', bottom:0, left:'center', itemGap:12 }),
+    series: [{ type:'pie', roseType:'area', radius:['14%','60%'], center:['50%','44%'],
+      itemStyle:{ borderColor:'#FFFEFB', borderWidth:2, borderRadius:4 },
+      label:{ show:false },
+      data:[
+        {name:'搜索', value:48},
+        {name:'推荐', value:32},
+        {name:'社交', value:18},
+        {name:'直接访问', value:9},
+        {name:'外链', value:4}
+      ] }]
+  })
+},
+{
+  id:'sunburst', cat:'comp', name:'旭日图', en:'Sunburst',
+  tags:['层级','径向','下钻'],
+  desc:'层层嵌套的环形图，一眼看清多级构成。',
+  what:'内圈是父级类别，外圈是子级，径向长度表示层级深度，角度表示占比。',
+  scene:'两到三级的层级构成，如公司收入按业务线-产品拆分。',
+  read:'从内向外读：内圈分块是主要业务，外圈是该业务下的细分；每块角度对应占比。',
+  avoid:'层级超过 3 级会太细；标签需要旋转，读起来较费劲。',
+  opt: () => ({
+    tooltip: TIPI(),
+    series: [{ type:'sunburst', radius:['14%','78%'], center:['50%','52%'],
+      data:[
+        { name:'线上', itemStyle:{color:'#2563EB'}, children:[
+          { name:'直播', value:18, itemStyle:{color:'#5B8AF5'} },
+          { name:'短视频', value:26, itemStyle:{color:'#82A6F8'} },
+          { name:'图文', value:12, itemStyle:{color:'#A9C1FB'} }
+        ]},
+        { name:'线下', itemStyle:{color:'#0EA5A5'}, children:[
+          { name:'门店', value:22, itemStyle:{color:'#2DD4BF'} },
+          { name:'分销', value:14, itemStyle:{color:'#7DE3D6'} },
+          { name:'活动', value:8, itemStyle:{color:'#B5F0E8'} }
+        ]}
+      ],
+      label:{ fontSize:9, rotate:'radial', color:'#15171C' },
+      itemStyle:{ borderWidth:2, borderColor:'#FFFEFB' },
+      levels:[{ r0:'14%', r:'34%', itemStyle:{borderWidth:2} }, { r0:'36%', r:'78%' }]
+    }]
+  })
+},
+{
+  id:'treemap', cat:'comp', name:'矩形树图', en:'Treemap',
+  tags:['面积编码','层级','空间利用'],
+  desc:'用嵌套矩形面积表示占比，能塞下大量类别。',
+  what:'整体是一个大矩形，按占比切分成小矩形，可继续嵌套子级。面积=数值。',
+  scene:'类别多（10+）且层级化的构成，如磁盘占用、板块市值、商品品类销售。',
+  read:'面积越大占比越高；同层之间可以比较面积，跨层之间不行。',
+  avoid:'人眼对面积不敏感，精确排序困难；切分算法不同会让形状差异很大。',
+  opt: () => ({
+    tooltip: TIPI(),
+    series: [{ type:'treemap', left:4, right:4, top:4, bottom:4,
+      roam:false, nodeClick:false, breadcrumb:{show:false},
+      label:{ fontSize:10, fontWeight:600, color:'#fff', formatter:'{b}' },
+      upperLabel:{ show:false },
+      itemStyle:{ borderColor:'#FFFEFB', borderWidth:2, gapWidth:2 },
+      levels:[{ itemStyle:{borderWidth:0} }],
+      data:[
+        { name:'数码 38%', value:38, itemStyle:{color:'#2563EB'} },
+        { name:'家电 26%', value:26, itemStyle:{color:'#0EA5A5'} },
+        { name:'服饰 18%', value:18, itemStyle:{color:'#F59E0B'} },
+        { name:'食品 12%', value:12, itemStyle:{color:'#8B5CF6'} },
+        { name:'其他 6%', value:6, itemStyle:{color:'#94A3B8'} }
+      ]
+    }]
+  })
+},
+{
+  id:'waffle', cat:'comp', name:'华夫图', en:'Waffle Chart',
+  tags:['单元计数','百分比','直观'],
+  desc:'把 100% 画成 100 个小方格，一格里数比扇形更容易。',
+  what:'10×10 网格共 100 格，按占比填色，每格=1%。',
+  scene:'向非专业读者展示简单占比，如"每 100 人中有几人"。',
+  read:'数格子即可，不需要读角度；颜色对应类别。',
+  avoid:'只适合能整除到 1% 的粗略占比；类别不宜超过 4 种。',
+  opt: () => {
+    const cells = [];
+    for (let i=0;i<100;i++) cells.push([i%10, Math.floor(i/10)]);
+    return {
+      tooltip:{ show:false },
+      grid: grid({left:2,right:2,top:2,bottom:2}),
+      xAxis:{ type:'value', min:-0.6, max:9.6, show:false },
+      yAxis:{ type:'value', min:-0.6, max:9.6, inverse:true, show:false },
+      series:[
+        { type:'scatter', symbol:'rect', symbolSize:[14,14], silent:true,
+          itemStyle:{ color:'#2563EB', opacity:.9 }, data: cells.slice(0,58) },
+        { type:'scatter', symbol:'rect', symbolSize:[14,14], silent:true,
+          itemStyle:{ color:'#0EA5A5', opacity:.9 }, data: cells.slice(58,84) },
+        { type:'scatter', symbol:'rect', symbolSize:[14,14], silent:true,
+          itemStyle:{ color:'#E7E3DA' }, data: cells.slice(84) }
+      ]
+    };
+  }
+},
+{
+  id:'funnel', cat:'comp', name:'漏斗图', en:'Funnel Chart',
+  tags:['阶段转化','流失','流程'],
+  desc:'一层层收窄的梯形，展示流程各阶段的转化与流失。',
+  what:'每个阶段一个梯形，宽度表示留存数量，从上到下逐级递减。',
+  scene:'注册转化、购买流程、招聘流程等有明确阶段的转化分析。',
+  read:'相邻两层的宽度差=该阶段流失；末端宽度=最终转化量。',
+  avoid:'各阶段必须是严格先后顺序；如果有分支流程，应改用桑基图。',
+  opt: () => ({
+    tooltip: TIPI(),
+    legend: LEG({ top:'auto', bottom:0, left:'center', itemGap:10 }),
+    series: [{ type:'funnel', left:'12%', width:'76%', top:8, bottom:26,
+      minSize:'18%', maxSize:'100%', gap:3, sort:'descending',
+      label:{ position:'inside', fontSize:9.5, color:'#fff', formatter:'{b} {c}' },
+      itemStyle:{ borderColor:'#FFFEFB', borderWidth:1 },
+      data:[
+        {name:'曝光', value:100, itemStyle:{color:'#2563EB'}},
+        {name:'点击', value:62, itemStyle:{color:'#3B82F6'}},
+        {name:'注册', value:38, itemStyle:{color:'#0EA5A5'}},
+        {name:'激活', value:24, itemStyle:{color:'#14B8A6'}},
+        {name:'付费', value:11, itemStyle:{color:'#F59E0B'}}
+      ] }]
+  })
+},
+{
+  id:'pyramid', cat:'comp', name:'金字塔图', en:'Population Pyramid',
+  tags:['双向条形','人口结构','对称'],
+  desc:'左右对称的双向条形图，用来展示两个群体的结构分布。',
+  what:'纵轴是分组（如年龄段），左右两侧各一个群体（如男/女），条形向两侧延伸。',
+  scene:'人口年龄结构、男女分布、双向满意度对比。',
+  read:'同一行左右条长对比=该组内两群体差异；上下看整体结构形状。',
+  avoid:'两组样本量差异过大时会失衡，应改用百分比而非绝对值。',
+  opt: () => ({
+    grid: grid({left:8, right:14, top:20, bottom:8}),
+    tooltip: TIP(),
+    legend: LEG({ data:['男性','女性'], top:0 }),
+    xAxis: YVAL({ max:60, axisLabel:{ formatter:function(v){ return Math.abs(v); }, fontSize:9 } }),
+    yAxis: XCAT(['0-9 岁','10-19','20-29','30-39','40-49','50-59','60+'], { inverse:true, axisLabel:{fontSize:9.5, margin:6} }),
+    series: [
+      { name:'男性', type:'bar', stack:'pop', barWidth:'62%', itemStyle:{color:P[0]}, data:[-28,-34,-41,-38,-30,-22,-15] },
+      { name:'女性', type:'bar', stack:'pop', barWidth:'62%', itemStyle:{color:P[2]}, data:[26,32,39,37,29,21,17] }
+    ]
+  })
+},
+{
+  id:'mosaic', cat:'comp', name:'马赛克图', en:'Mosaic Plot',
+  tags:['二维构成','面积','列宽可变'],
+  desc:'列宽表示组总量，列内高度表示构成比例，一图看两个维度。',
+  what:'横轴按第一维度分组，每列宽度正比于该组总量；列内按第二维度分层，高度正比于占比。',
+  scene:'同时观察"组间总量差异"与"组内结构差异"，如各城市等级的用户价值构成。',
+  read:'先看列宽（谁的总量大），再看列内色块高度（谁的某类占比高）。',
+  avoid:'列数太多会变窄；颜色层级超过 4 类难分辨。',
+  opt: () => {
+    const cols = [
+      { name:'一线', w:28, parts:[38,34,20,8] },
+      { name:'二线', w:26, parts:[30,36,24,10] },
+      { name:'三线', w:24, parts:[22,33,31,14] },
+      { name:'四线', w:22, parts:[16,29,35,20] }
+    ];
+    const rows = ['高价值','中高价值','中低价值','低价值'];
+    const colors = [P[0], P[1], P[2], P[3]];
+    const rects = [];
+    let x0 = 0;
+    cols.forEach(function(col){
+      let y0 = 0;
+      col.parts.forEach(function(p, ri){
+        rects.push({ x0:x0, x1:x0+col.w, y0:y0, y1:y0+p, color:colors[ri], col:col.name, row:rows[ri], val:p });
+        y0 += p;
+      });
+      x0 += col.w;
+    });
+    return {
+      tooltip: { trigger:'item', confine:true,
+        backgroundColor:'rgba(255,254,251,.97)', borderColor:'#E7E3DA', textStyle:{fontSize:11, color:'#15171C'},
+        formatter:function(p){ const d = rects[p.dataIndex]; return d.col + ' · ' + d.row + '<br/>占比 ' + d.val + '%'; } },
+      grid: grid({left:4, right:4, top:22, bottom:20}),
+      xAxis: { type:'value', min:0, max:x0, show:false },
+      yAxis: { type:'value', min:0, max:100, show:false },
+      series: [{
+        type:'custom',
+        renderItem: function(params, api){
+          const r = rects[params.dataIndex];
+          const p1 = api.coord([r.x0, r.y0]);
+          const p2 = api.coord([r.x1, r.y1]);
+          return { type:'rect',
+            shape:{ x:p1[0]+1, y:p2[1], width:Math.max(0, p2[0]-p1[0]-2), height:Math.max(0, p1[1]-p2[1]-2), r:2 },
+            style:{ fill:r.color, opacity:.82 } };
+        },
+        data: rects.map(function(r){ return { value:[r.x0, r.y0] }; })
+      }],
+      graphic: cols.map(function(c, i){
+        let acc = 0;
+        for (let k=0;k<i;k++) acc += cols[k].w;
+        return { type:'text', left: (acc + c.w/2) + '%', top:'96%',
+          style:{ text:c.name, fill:'#8A8578', fontSize:9.5, textAlign:'center' } };
+      })
+    };
+  }
+}
+);
+/* ============================================================
+   5. 关系与关联
+   ============================================================ */
+CHARTS.push(
+{
+  id:'scatter', cat:'rel', name:'散点图', en:'Scatter Plot',
+  tags:['二维相关','离群点','分布'],
+  desc:'两个变量分别放在两根轴上，看它们是否同涨同落。',
+  what:'每个点代表一个观测，横纵坐标是两个变量。点的走向即相关性的形状。',
+  scene:'相关性初探、聚类识别、异常点发现、回归前的可视化检查。',
+  read:'点越接近一条斜线，线性相关越强；斜向上为正相关，向下为负相关；散开则无关。',
+  avoid:'点太多会重叠（可用透明度或六边形分箱）；相关不等于因果。',
+  opt: () => {
+    const data = [];
+    for (let i=0;i<34;i++){
+      data.push([Math.round(10+i*2.4+Math.sin(i*2)*5), Math.round(12+i*2.2+Math.cos(i*1.6)*8)]);
+    }
+    return {
+      grid: grid({top:18}), tooltip: TIPI(),
+      xAxis: YVAL({ name:'广告投入（万）', nameGap:20, nameTextStyle:{fontSize:9, color:'#6B7280'}, min:0, max:100 }),
+      yAxis: YVAL({ name:'销售额（万）', nameGap:22, nameTextStyle:{fontSize:9, color:'#6B7280'}, min:0, max:100 }),
+      series: [
+        { type:'scatter', symbolSize:7, itemStyle:{ color:'#E11D48', opacity:.72 }, data:data },
+        { type:'line', symbol:'none', silent:true, lineStyle:{ color:'#FCA5A5', type:'dashed', width:1.5 },
+          data:[[4,6],[96,98]] }
+      ]
+    };
+  }
+},
+{
+  id:'bubble', cat:'rel', name:'气泡图', en:'Bubble Chart',
+  tags:['三维','面积编码','聚类'],
+  desc:'在散点图上再加一个维度：点的大小。',
+  what:'横纵轴仍是两个变量，点的面积映射第三个变量（如样本量、金额、人口）。',
+  scene:'三个变量同时比较，如"投入-产出-规模"。',
+  read:'位置读两个坐标，大小读第三个变量；面积比半径更难误判，尽量用面积映射。',
+  avoid:'面积过小无法分辨；超过三个维度需要颜色或动画补充，容易超载。',
+  opt: () => ({
+    grid: grid({top:16}), tooltip: TIPI(),
+    xAxis: YVAL({ min:0, max:100, name:'客单价', nameGap:18, nameTextStyle:{fontSize:9, color:'#6B7280'} }),
+    yAxis: YVAL({ min:0, max:100, name:'复购率', nameGap:22, nameTextStyle:{fontSize:9, color:'#6B7280'} }),
+    series: [
+      { type:'scatter', symbolSize:function(v){ return 7 + v[2]*2.6; },
+        itemStyle:{ color:'rgba(225,29,72,.55)', borderColor:'#E11D48', borderWidth:1 },
+        data:[[22,18,9],[34,26,14],[46,52,22],[58,61,26],[66,34,12],[72,76,31],[81,68,19],[90,88,36],[28,64,16],[52,22,8]] },
+      { type:'scatter', symbolSize:function(v){ return 7 + v[2]*2.6; },
+        itemStyle:{ color:'rgba(37,99,235,.45)', borderColor:'#2563EB', borderWidth:1 },
+        data:[[16,86,11],[30,40,7],[44,74,18],[61,18,10],[78,45,15],[86,32,9]] }
+    ]
+  })
+},
+{
+  id:'heatmap', cat:'rel', name:'热力图（矩阵）', en:'Heatmap',
+  tags:['颜色编码','二维密度','模式'],
+  desc:'用颜色深浅表达二维交叉表格中的数值高低。',
+  what:'横纵各一个维度，交叉格子的颜色映射数值。适合看"哪个时段×哪一天最忙"这类模式。',
+  scene:'交叉分析、相关性矩阵、用户活跃时段、地理密度（另见地图热力）。',
+  read:'颜色越深值越大；先找最深格，再找整行/整列的规律。',
+  avoid:'颜色分档不宜过多；色盲友好配色比彩虹色更可靠。',
+  opt: () => {
+    const days = ['周一','周二','周三','周四','周五','周六','周日'];
+    const hours = ['0-4','4-8','8-12','12-16','16-20','20-24'];
+    const data = [];
+    for (let x=0;x<7;x++) for (let y=0;y<6;y++){
+      const v = Math.round(4 + 9*Math.abs(Math.sin(x*1.1+y*0.8)) + (x>4 ? 6 : 0) + (y===2||y===4 ? 4 : 0));
+      data.push([x,y,v]);
+    }
+    return {
+      tooltip: TIPI(),
+      grid: grid({left:8, right:10, top:8, bottom:22}),
+      xAxis: XCAT(days, { splitArea:{show:true}, axisLabel:{fontSize:9} }),
+      yAxis: XCAT(hours, { splitArea:{show:true}, axisLabel:{fontSize:9}, inverse:true }),
+      visualMap:{ min:0, max:22, show:false, inRange:{ color:['#FDF2F4','#F9A8B8','#E11D48','#7F1D1D'] } },
+      series: [{ type:'heatmap', data:data,
+        itemStyle:{ borderRadius:3, borderColor:'#FFFEFB', borderWidth:1.5 },
+        label:{ show:false } }]
+    };
+  }
+},
+{
+  id:'parallel', cat:'rel', name:'平行坐标图', en:'Parallel Coordinates',
+  tags:['多维','折线','聚类'],
+  desc:'每个维度一根竖轴，一个样本一条折线，看多维组合。',
+  what:'多条平行的纵轴代表不同维度，每个样本在每根轴上取点并连成线。',
+  scene:'四维以上的数据探索，如车型参数、球员能力、用户画像分组。',
+  read:'线越平行说明两维相关性越强；线的交叉与聚集可以看出分群。',
+  avoid:'维度顺序会改变视觉；轴量纲必须归一化，否则某根轴会主导。',
+  opt: () => ({
+    tooltip: TIPI(),
+    parallel:{ left:'10%', right:'8%', top:'16%', bottom:'8%' },
+    parallelAxis:[
+      { dim:0, name:'价格', max:100, axisLabel:{fontSize:8}, nameTextStyle:{fontSize:9} },
+      { dim:1, name:'性能', max:100, axisLabel:{fontSize:8}, nameTextStyle:{fontSize:9} },
+      { dim:2, name:'空间', max:100, axisLabel:{fontSize:8}, nameTextStyle:{fontSize:9} },
+      { dim:3, name:'油耗', max:100, axisLabel:{fontSize:8}, nameTextStyle:{fontSize:9} },
+      { dim:4, name:'保值', max:100, axisLabel:{fontSize:8}, nameTextStyle:{fontSize:9} }
+    ],
+    series:[{ type:'parallel', lineStyle:{ width:1.8, opacity:.62 }, data:[
+      [82,72,65,38,70],
+      [58,66,80,62,55],
+      [35,48,52,78,42],
+      [91,88,71,29,86],
+      [46,54,44,68,39],
+      [67,61,58,52,63]
+    ] }]
+  })
+},
+{
+  id:'sankey', cat:'rel', name:'桑基图', en:'Sankey Diagram',
+  tags:['流向','构成拆解','能量'],
+  desc:'用带宽表示流量，看资源/人群从一个环节流向哪里。',
+  what:'节点按层级排列，连线宽度正比于流量大小，流量在中间会分叉与合并。',
+  scene:'流量来源去向、预算分配、用户转化路径、供应链流转。',
+  read:'带宽=流量大小；节点两侧宽度应该守恒（流入=流出）。',
+  avoid:'节点过多会成毛线球；不能表达循环，层级必须是有向无环的。',
+  opt: () => ({
+    tooltip: TIPI(),
+    series: [{ type:'sankey', left:8, right:42, top:8, bottom:8,
+      nodeWidth:10, nodeGap:6, nodeAlign:'justify',
+      data:[
+        { name:'总流量', itemStyle:{color:'#E11D48'} },
+        { name:'搜索', itemStyle:{color:'#F26B7F'} },
+        { name:'推荐', itemStyle:{color:'#F59E9F'} },
+        { name:'社交', itemStyle:{color:'#F9B9C5'} },
+        { name:'新客', itemStyle:{color:'#2563EB'} },
+        { name:'老客', itemStyle:{color:'#0EA5A5'} }
+      ],
+      links:[
+        { source:'总流量', target:'搜索', value:46 },
+        { source:'总流量', target:'推荐', value:32 },
+        { source:'总流量', target:'社交', value:18 },
+        { source:'搜索', target:'新客', value:20 },
+        { source:'搜索', target:'老客', value:26 },
+        { source:'推荐', target:'新客', value:14 },
+        { source:'推荐', target:'老客', value:18 },
+        { source:'社交', target:'新客', value:9 },
+        { source:'社交', target:'老客', value:9 }
+      ],
+      label:{ fontSize:9, color:'#3A3D45' },
+      lineStyle:{ color:'gradient', opacity:.35, curveness:.5 }
+    }]
+  })
+},
+{
+  id:'chord', cat:'rel', name:'和弦图', en:'Chord Diagram',
+  tags:['环形','双向关系','流量'],
+  desc:'环形排列的关系图，圆内弧线表示两组类别之间的流量。',
+  what:'节点沿圆周排布，内部用带弧度的弦连接，弦的宽度表示两节点的流量。',
+  scene:'双向流量矩阵，如城市间迁徙、部门协作、贸易往来。',
+  read:'圆周上的弧长表示该类别总量，弦的粗细表示两者的关联强度。',
+  avoid:'类别多时弦会交叉严重；它不表达方向，双向需要额外编码。',
+  opt: () => ({
+    tooltip: TIPI(),
+    series: [{ type:'graph', layout:'circular', circular:{ rotateLabel:true },
+      symbolSize:26, label:{ position:'inside', fontSize:9, color:'#fff', fontWeight:600 },
+      edgeSymbol:['none','none'],
+      lineStyle:{ curveness:.62, opacity:.42, width:2.2 },
+      data:[
+        { name:'华东', itemStyle:{color:P[0]} },
+        { name:'华南', itemStyle:{color:P[1]} },
+        { name:'华北', itemStyle:{color:P[2]} },
+        { name:'西南', itemStyle:{color:P[3]} },
+        { name:'海外', itemStyle:{color:P[4]} }
+      ],
+      links:[
+        { source:'华东', target:'华南', value:22, lineStyle:{color:P[0]} },
+        { source:'华东', target:'华北', value:16, lineStyle:{color:P[0]} },
+        { source:'华东', target:'海外', value:24, lineStyle:{color:P[0]} },
+        { source:'华南', target:'西南', value:12, lineStyle:{color:P[1]} },
+        { source:'华南', target:'海外', value:14, lineStyle:{color:P[1]} },
+        { source:'华北', target:'西南', value:8, lineStyle:{color:P[2]} },
+        { source:'华北', target:'海外', value:10, lineStyle:{color:P[2]} },
+        { source:'西南', target:'海外', value:6, lineStyle:{color:P[3]} }
+      ]
+    }]
+  })
+},
+{
+  id:'graph', cat:'rel', name:'网络关系图', en:'Network Graph',
+  tags:['节点与边','中心度','网络'],
+  desc:'节点和连线组成的网络，揭示关系结构与中心节点。',
+  what:'每个实体是一个节点，关系是一条边；力导向布局让相连的节点互相靠近。',
+  scene:'社交网络、组织关系、资金往来、知识图谱。',
+  read:'看节点大小（重要度）、连线密度（活跃度）、簇的聚集（圈子）。',
+  avoid:'节点超过 50 个通常就难以阅读；布局每次可能不同，需要固定 seed 或坐标。',
+  opt: () => ({
+    tooltip: TIPI(),
+    series: [{ type:'graph', layout:'force',
+      force:{ repulsion:86, edgeLength:[26,58], gravity:.06 },
+      roam:false, symbolSize:function(v){ return 7 + v[2]*1.6; },
+      label:{ show:true, fontSize:8, color:'#3A3D45', position:'bottom', distance:3 },
+      lineStyle:{ color:'#F3B4BE', width:1.2, opacity:.7 },
+      emphasis:{ focus:'adjacency', lineStyle:{ width:2.5 } },
+      data:[
+        { name:'核心', value:18, itemStyle:{color:'#E11D48'} },
+        { name:'A', value:11, itemStyle:{color:'#F26B7F'} },
+        { name:'B', value:9, itemStyle:{color:'#F26B7F'} },
+        { name:'C', value:8, itemStyle:{color:'#F59E9F'} },
+        { name:'D', value:7, itemStyle:{color:'#F59E9F'} },
+        { name:'E', value:6, itemStyle:{color:'#2563EB'} },
+        { name:'F', value:5, itemStyle:{color:'#2563EB'} },
+        { name:'G', value:4, itemStyle:{color:'#8B5CF6'} },
+        { name:'H', value:3, itemStyle:{color:'#8B5CF6'} }
+      ],
+      links:[
+        { source:'核心', target:'A' }, { source:'核心', target:'B' },
+        { source:'核心', target:'C' }, { source:'核心', target:'D' },
+        { source:'核心', target:'E' }, { source:'A', target:'F' },
+        { source:'B', target:'G' }, { source:'C', target:'H' },
+        { source:'D', target:'F' }, { source:'E', target:'H' },
+        { source:'A', target:'C' }
+      ]
+    }]
+  })
+},
+{
+  id:'scatter-matrix', cat:'rel', name:'散点矩阵', en:'Scatter Matrix',
+  tags:['多变量','两两相关','矩阵'],
+  desc:'把多个变量的两两散点图排成矩阵，一次看完所有相关性。',
+  what:'n 个变量形成 n×n 的网格，每格是其中两个变量的散点图（通常只画下三角）。',
+    scene:'多维数据的相关性巡检，如变量筛选前的探索分析。',
+  read:'每格看是否成斜线；对角线上通常是分布直方图（本图省略）。',
+  avoid:'变量超过 5 个后格子太小；不同量纲需要各自缩放。',
+  opt: () => {
+    const d1=[], d2=[], d3=[], d4=[];
+    for (let i=0;i<20;i++){
+      const a=20+i*3+Math.sin(i)*8, b=15+i*2.6+Math.cos(i*1.4)*9,
+            c=80-i*2.4+Math.sin(i*2)*7, d=30+Math.abs(Math.sin(i*1.2))*45;
+      d1.push([a,b]); d2.push([a,c]); d3.push([b,d]); d4.push([c,d]);
+    }
+    const ax = { type:'value', min:0, max:100, axisLabel:{show:false}, splitLine:{show:false}, axisLine:{show:false}, axisTick:{show:false} };
+    const ay = { type:'value', min:0, max:100, axisLabel:{show:false}, splitLine:{show:false}, axisLine:{show:false}, axisTick:{show:false} };
+    return {
+      tooltip:{ show:false },
+      grid:[
+        { left:'8%', top:'14%', width:'34%', height:'32%' },
+        { left:'56%', top:'14%', width:'34%', height:'32%' },
+        { left:'8%', top:'60%', width:'34%', height:'32%' },
+        { left:'56%', top:'60%', width:'34%', height:'32%' }
+      ],
+      xAxis:[ax,ax,ax,ax], yAxis:[ay,ay,ay,ay],
+      series:[
+        { type:'scatter', xAxisIndex:0, yAxisIndex:0, symbolSize:4, itemStyle:{color:'#E11D48', opacity:.55}, data:d1 },
+        { type:'scatter', xAxisIndex:1, yAxisIndex:1, symbolSize:4, itemStyle:{color:'#2563EB', opacity:.55}, data:d2 },
+        { type:'scatter', xAxisIndex:2, yAxisIndex:2, symbolSize:4, itemStyle:{color:'#0EA5A5', opacity:.55}, data:d3 },
+        { type:'scatter', xAxisIndex:3, yAxisIndex:3, symbolSize:4, itemStyle:{color:'#8B5CF6', opacity:.55}, data:d4 }
+      ],
+      graphic:[
+        { type:'text', left:'24%', top:'6%', style:{text:'A × B', fill:'#9A9487', fontSize:9, textAlign:'center'} },
+        { type:'text', left:'72%', top:'6%', style:{text:'A × C', fill:'#9A9487', fontSize:9, textAlign:'center'} },
+        { type:'text', left:'24%', top:'52%', style:{text:'B × D', fill:'#9A9487', fontSize:9, textAlign:'center'} },
+        { type:'text', left:'72%', top:'52%', style:{text:'C × D', fill:'#9A9487', fontSize:9, textAlign:'center'} }
+      ]
+    };
+  }
+},
+{
+  id:'arc', cat:'rel', name:'弧线图', en:'Arc Diagram',
+  tags:['线性布局','关系','序列'],
+  desc:'节点排成一条线，关系用半圆弧线连接，适合展示序列中的关联。',
+  what:'所有节点按顺序排在一根轴上，有关系的节点之间画弧线，弧越高表示跨得越远。',
+  scene:'文本中人物共现、代码依赖、乐谱结构等一维序列上的关系。',
+  read:'弧线越密说明该区域联系越紧密；跨越整条线的长弧是"远距离关联"。',
+  avoid:'边太多时会叠成一片；不适合表达有向关系。',
+  opt: () => ({
+    tooltip: TIPI(),
+    grid: grid({left:10, right:10, top:10, bottom:16}),
+    xAxis: XCAT(['A','B','C','D','E','F','G'], { axisLabel:{fontSize:10, margin:8} }),
+    yAxis: { type:'value', min:0, max:0.55, show:false },
+    series:[
+      { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:'none',
+        lineStyle:{ curveness:.9, color:'#E11D48', opacity:.42, width:1.6 },
+        data:[
+          {coords:[[0,0.12],[2,0.12]]},
+          {coords:[[1,0.12],[3,0.12]]},
+          {coords:[[2,0.12],[4,0.12]]},
+          {coords:[[0,0.12],[4,0.12]]},
+          {coords:[[3,0.12],[6,0.12]]},
+          {coords:[[4,0.12],[6,0.12]]},
+          {coords:[[1,0.12],[5,0.12]]},
+          {coords:[[5,0.12],[6,0.12]]}
+        ] },
+      { type:'scatter', symbolSize:10, itemStyle:{ color:'#7F1D1D' },
+        data:[[0,0.12],[1,0.12],[2,0.12],[3,0.12],[4,0.12],[5,0.12],[6,0.12]] }
+    ]
+  })
+}
+);
+
+/* ============================================================
+   6. 地理与空间
+   ============================================================ */
+CHARTS.push(
+{
+  id:'choropleth', cat:'geo', name:'分级设色地图', en:'Choropleth Map',
+  tags:['颜色编码','区域统计','地图'],
+  desc:'按行政区划填色，用颜色深浅表示各区域的指标高低。',
+  what:'地图底图是行政区边界，每个区域按数值映射到一个颜色档位。',
+  scene:'各省/市指标对比，如 GDP、人口密度、发病率、门店覆盖。',
+  read:'颜色越深数值越高；注意分级方法（等距/分位数）会影响视觉结论。',
+  avoid:'面积大的区域会"抢眼"，实际数值未必大；不要用连续渐变表达分类变量。',
+  opt: () => ({
+    tooltip: TIPI(),
+    visualMap:{ min:20, max:100, show:false,
+      inRange:{ color:['#EAF3E7','#A7DB9F','#4CAF6E','#166534'] } },
+    series:[{ type:'map', map:'china', roam:false,
+      layoutCenter:['50%','50%'], layoutSize:'128%',
+      label:{ show:false },
+      itemStyle:{ areaColor:'#F3F1EB', borderColor:'#CFC9BC', borderWidth:.6 },
+      emphasis:{ label:{show:false}, itemStyle:{ areaColor:'#F59E0B' } },
+      data:[
+        {name:'广东省',value:100},{name:'江苏省',value:88},{name:'浙江省',value:84},
+        {name:'山东省',value:72},{name:'四川省',value:58},{name:'河南省',value:66},
+        {name:'湖北省',value:52},{name:'福建省',value:55},{name:'湖南省',value:48},
+        {name:'北京市',value:80},{name:'上海市',value:92},{name:'陕西省',value:41},
+        {name:'辽宁省',value:38},{name:'重庆市',value:45},{name:'安徽省',value:44},
+        {name:'河北省',value:40},{name:'云南省',value:28},{name:'广西壮族自治区',value:30},
+        {name:'江西省',value:33},{name:'山西省',value:26},{name:'内蒙古自治区',value:22},
+        {name:'黑龙江省',value:24},{name:'吉林省',value:23},{name:'贵州省',value:25},
+        {name:'甘肃省',value:20},{name:'新疆维吾尔自治区',value:21},{name:'天津市',value:57},
+        {name:'海南省',value:29},{name:'宁夏回族自治区',value:19},{name:'青海省',value:18},
+        {name:'西藏自治区',value:16},{name:'台湾省',value:61},{name:'香港特别行政区',value:74},
+        {name:'澳门特别行政区',value:49}
+      ] }]
+  })
+},
+{
+  id:'bubble-map', cat:'geo', name:'气泡地图', en:'Bubble Map',
+  tags:['符号地图','点数据','双变量'],
+  desc:'在地图上按经纬度落点，用气泡大小表示数值。',
+  what:'底图提供地理参照，每个地点一个气泡，位置=经纬度，大小=指标。',
+  scene:'城市级数据、门店分布、物流网点、人口聚集。',
+  read:'气泡越大指标越高；位置密集处会互相遮挡。',
+  avoid:'气泡大小要用面积而非半径；同一张图只表达一个指标。',
+  opt: () => ({
+    tooltip: TIPI(),
+    geo:{ map:'china', roam:false, layoutCenter:['50%','50%'], layoutSize:'124%',
+      itemStyle:{ areaColor:'#F5F3ED', borderColor:'#DDD8CC', borderWidth:.6 },
+      label:{ show:false }, silent:true, emphasis:{ disabled:true } },
+    series:[{ type:'scatter', coordinateSystem:'geo', geoIndex:0,
+      symbolSize:function(v){ return 4 + v[2]*0.58; },
+      itemStyle:{ color:'rgba(22,163,74,.72)', borderColor:'#16A34A', borderWidth:1 },
+      label:{ show:true, position:'right', fontSize:8, color:'#4B5563', formatter:'{b}' },
+      data:[
+        {name:'北京', value:[116.40,39.90,34]},
+        {name:'上海', value:[121.47,31.23,42]},
+        {name:'广州', value:[113.26,23.13,30]},
+        {name:'成都', value:[104.06,30.67,22]},
+        {name:'西安', value:[108.94,34.34,14]},
+        {name:'哈尔滨', value:[126.53,45.80,10]},
+        {name:'乌鲁木齐', value:[87.62,43.82,8]},
+        {name:'昆明', value:[102.83,24.88,12]}
+      ] }]
+  })
+},
+{
+  id:'flow-map', cat:'geo', name:'流向地图', en:'Flow Map',
+  tags:['迁徙','OD 线','动效'],
+  desc:'用带方向的弧线表示起点到终点的流动。',
+  what:'在地图底图上，用曲线连接起点与终点，弧线粗细或动效表示流量。',
+  scene:'人口迁徙、物流调拨、航线、跨区域销售流向。',
+  read:'看线的起点终点与粗细；动效方向表示流向。',
+  avoid:'线太多会成蜘蛛网；需要配合交互筛选或聚合。',
+  opt: () => ({
+    tooltip:{ show:false },
+    geo:{ map:'china', roam:false, layoutCenter:['50%','50%'], layoutSize:'124%',
+      itemStyle:{ areaColor:'#F5F3ED', borderColor:'#DDD8CC', borderWidth:.6 },
+      label:{ show:false }, silent:true, emphasis:{ disabled:true } },
+    series:[{ type:'lines', coordinateSystem:'geo', geoIndex:0,
+      zlevel:1, effect:{ show:true, period:4, trailLength:.25, symbol:'arrow', symbolSize:4, color:'#F59E0B' },
+      lineStyle:{ color:'#16A34A', width:1.7, opacity:.7, curveness:.28 },
+      data:[
+        {coords:[[113.26,23.13],[121.47,31.23]]},
+        {coords:[[113.26,23.13],[116.40,39.90]]},
+        {coords:[[104.06,30.67],[121.47,31.23]]},
+        {coords:[[108.94,34.34],[116.40,39.90]]},
+        {coords:[[126.53,45.80],[116.40,39.90]]},
+        {coords:[[87.62,43.82],[104.06,30.67]]},
+        {coords:[[102.83,24.88],[113.26,23.13]]}
+      ] }]
+  })
+},
+{
+  id:'geo-heat', cat:'geo', name:'热力地图', en:'Heat Map (Geo)',
+  tags:['密度','点聚合','模糊'],
+  desc:'把密集的点渲染成模糊的热区，看密度而不是单点。',
+  what:'大量点的核密度渲染，颜色越暖表示点越密集。',
+  scene:'人群分布、打车热点、事故高发区、门店客流。',
+  read:'热区中心即密度峰值；半径（blurSize）会改变热点范围。',
+  avoid:'它不显示精确点位；热区范围是算法渲染的结果，不能当作边界。',
+  opt: () => {
+    const data = [];
+    const seeds = [[113.26,23.13],[121.47,31.23],[116.40,39.90],[104.06,30.67]];
+    for (let i=0;i<70;i++){
+      const s = seeds[i%4];
+      data.push([s[0]+Math.sin(i*2.3)*3.2, s[1]+Math.cos(i*1.7)*2.6, 1]);
+    }
+    return {
+      tooltip:{ show:false },
+      geo:{ map:'china', roam:false, top:6, bottom:6, left:6, right:6,
+        itemStyle:{ areaColor:'#F5F3ED', borderColor:'#DDD8CC', borderWidth:.6 },
+        label:{ show:false }, silent:true, emphasis:{ disabled:true } },
+      visualMap:{ show:false, min:0, max:2, inRange:{ color:['#DBEAFE','#60A5FA','#1D4ED8','#7C2D12'] } },
+      series:[{ type:'heatmap', coordinateSystem:'geo', geoIndex:0,
+        pointSize:10, blurSize:13, minOpacity:.25,
+        data:data }]
+    };
+  }
+}
+);
+
+/* ============================================================
+   7. 流程与专业分析
+   ============================================================ */
+CHARTS.push(
+{
+  id:'waterfall', cat:'flow', name:'瀑布图', en:'Waterfall Chart',
+  tags:['增减拆解','归因','财务'],
+  desc:'从期初到期末，一步步展示每个因素的加减贡献。',
+  what:'每个因素一根柱，柱子悬空连接：上升为增益、下降为损耗，首尾两根是总量。',
+  scene:'利润拆解、预算差异分析、用户增长归因、库存变化。',
+  read:'绿柱=增、红柱=减，柱间用虚线连接；首尾柱的差值应等于所有增减之和。',
+  avoid:'因素太多会碎；正负混排时务必标注数值，否则很难读。',
+  opt: () => {
+    const steps = [
+      { name:'期初', s:0, e:120, t:'total' },
+      { name:'收入', s:120, e:200, t:'up' },
+      { name:'成本', s:200, e:162, t:'down' },
+      { name:'费用', s:162, e:140, t:'down' },
+      { name:'税金', s:140, e:131, t:'down' },
+      { name:'期末', s:0, e:131, t:'total' }
+    ];
+    return {
+      tooltip:{ trigger:'item', confine:true, backgroundColor:'rgba(255,254,251,.97)', borderColor:'#E7E3DA',
+        textStyle:{fontSize:11, color:'#15171C'},
+        formatter:function(p){ const d = steps[p.dataIndex]; return d.name + '<br/>' + d.s + ' → ' + d.e; } },
+      grid: grid({ top:18, bottom:8 }),
+      xAxis: XCAT(steps.map(function(s){ return s.name; }), { axisLabel:{fontSize:9.5} }),
+      yAxis: YVAL({ min:0, max:220 }),
+      series:[{
+        type:'custom',
+        renderItem:function(params, api){
+          const st = steps[params.dataIndex];
+          const cx = api.coord([params.dataIndex, 0])[0];
+          const y0 = api.coord([0, st.s])[1];
+          const y1 = api.coord([0, st.e])[1];
+          const w = 20;
+          return { type:'rect',
+            shape:{ x:cx-w/2, y:Math.min(y0,y1), width:w, height:Math.max(1, Math.abs(y1-y0)), r:2 },
+            style:{ fill: st.t==='total' ? '#475569' : (st.t==='up' ? '#10B981' : '#EF4444'), opacity:.92 } };
+        },
+        data: steps.map(function(s){ return { value:[0, s.e] }; }),
+        label:{ show:true, position:'top', fontSize:9, color:'#6B7280', formatter:function(p){ return steps[p.dataIndex].e; } }
+      }]
+    };
+  }
+},
+{
+  id:'gantt', cat:'flow', name:'甘特图', en:'Gantt Chart',
+  tags:['任务排期','时间轴','项目管理'],
+  desc:'每项任务一条横条，长度就是工期，一眼看出排期与重叠。',
+  what:'纵轴是任务，横轴是时间，条形从开始时间延伸到结束时间。',
+  scene:'项目排期、活动计划、研发迭代、施工进度。',
+  read:'条越长工期越长；条的重叠表示并行；关键路径要额外标注。',
+  avoid:'任务依赖关系不会自动显示（要用箭头）；任务超过 20 条需要折叠。',
+  opt: () => {
+    const tasks = ['需求评审','方案设计','开发联调','测试验收','灰度发布'];
+    const raw = [
+      ['2025-11-02','2025-11-06'],
+      ['2025-11-05','2025-11-12'],
+      ['2025-11-10','2025-11-22'],
+      ['2025-11-20','2025-11-27'],
+      ['2025-11-26','2025-11-30']
+    ];
+    const data = raw.map(function(r, i){ return [i, Date.parse(r[0]), Date.parse(r[1])]; });
+    return {
+      tooltip:{ trigger:'item', confine:true, backgroundColor:'rgba(255,254,251,.97)', borderColor:'#E7E3DA',
+        textStyle:{fontSize:11, color:'#15171C'},
+        formatter:function(p){
+          const r = raw[p.dataIndex];
+          return tasks[p.dataIndex] + '<br/>' + r[0] + ' → ' + r[1];
+        } },
+      grid: grid({ left:8, right:14, top:14, bottom:8 }),
+      xAxis:{ type:'time', min:Date.parse('2025-11-01'), max:Date.parse('2025-12-01'),
+        axisLabel:{ fontSize:9, color:'#9CA3AF', formatter:'{MM}-{dd}' },
+        splitLine:{ show:false }, axisLine:{ lineStyle:{color:'#D8D4CB'} }, axisTick:{show:false} },
+      yAxis: XCAT(tasks, { inverse:true, axisLabel:{ fontSize:9.5, margin:8 } }),
+      series:[{
+        type:'custom',
+        renderItem:function(params, api){
+          const cat = api.value(0);
+          const s = api.coord([api.value(1), cat]);
+          const e = api.coord([api.value(2), cat]);
+          return { type:'rect',
+            shape:{ x:s[0], y:s[1]-7, width:Math.max(4, e[0]-s[0]), height:14, r:4 },
+            style:{ fill: P[params.dataIndex % P.length], opacity:.85 } };
+        },
+        data: data
+      }]
+    };
+  }
+},
+{
+  id:'pareto', cat:'flow', name:'帕累托图', en:'Pareto Chart',
+  tags:['二八法则','累计占比','组合图'],
+  desc:'柱状图 + 累计折线，找出"贡献最大的少数"。',
+  what:'柱子是按频次降序排列的条形，折线是累计百分比，通常以 80% 为参考线。',
+  scene:'质量问题归因、投诉分类、成本结构优化，用于确定优先级。',
+  read:'折线快速上升的前几项就是关键少数；累计到 80% 时包含的类别即重点。',
+  avoid:'类别必须降序，否则累计线失去意义；"其他"项应放最后。',
+  opt: () => ({
+    grid: grid({ top:28, right:20 }), tooltip: TIP(), legend: LEG({ data:['频次','累计占比'], top:0 }),
+    xAxis: XCAT(['响应慢','页面卡','登录失败','数据错','文案歧义'], { axisLabel:{fontSize:8.5, interval:1} }),
+    yAxis:[
+      YVAL({ max:120, name:'频次', nameTextStyle:{fontSize:9} }),
+      YVAL({ max:100, name:'累计 %', nameGap:16, nameTextStyle:{fontSize:9}, splitLine:{show:false}, axisLabel:{formatter:'{value}%', fontSize:9} })
+    ],
+    series:[
+      { name:'频次', type:'bar', barWidth:'52%', itemStyle:{ color:'#475569', borderRadius:[4,4,0,0] }, data:[96,72,48,30,18] },
+      { name:'累计占比', type:'line', yAxisIndex:1, symbol:'circle', symbolSize:6,
+        lineStyle:{width:2, color:'#F59E0B'}, itemStyle:{color:'#F59E0B'},
+        data:[40,70,90,97,100],
+        markLine:{ symbol:'none', silent:true, label:{fontSize:8, color:'#B45309', formatter:'80%'},
+          lineStyle:{color:'#F59E0B', type:'dashed', width:1}, data:[{yAxis:80}] } }
+    ]
+  })
+},
+{
+  id:'error', cat:'flow', name:'误差棒图', en:'Error Bar Chart',
+  tags:['置信区间','不确定性','实验'],
+  desc:'在点或柱上画出误差范围，表达估计的不确定性。',
+  what:'每个估计值配一根上下延伸的线段，端点表示置信区间或标准差。',
+  scene:'实验组均值对比、问卷结果、A/B 测试指标，需要表达"这个数字有多准"。',
+  read:'棒越长越不确定；两组误差棒重叠较多，差异可能不显著。',
+  avoid:'必须说明误差棒代表 SD、SE 还是 95% CI，三者含义不同。',
+  opt: () => {
+    const rows = [
+      { name:'方案 A', m:72, lo:64, hi:80 },
+      { name:'方案 B', m:65, lo:52, hi:78 },
+      { name:'方案 C', m:58, lo:54, hi:62 },
+      { name:'方案 D', m:49, lo:38, hi:60 }
+    ];
+    return {
+      tooltip:{ trigger:'item', confine:true, backgroundColor:'rgba(255,254,251,.97)', borderColor:'#E7E3DA',
+        textStyle:{fontSize:11, color:'#15171C'},
+        formatter:function(p){ const d = rows[p.dataIndex]; return d.name + '<br/>均值 ' + d.m + '（' + d.lo + '–' + d.hi + '）'; } },
+      grid: grid({ left:8, right:16, top:16, bottom:10 }),
+      xAxis: XCAT(rows.map(function(r){ return r.name; }), { axisLabel:{fontSize:9.5} }),
+      yAxis: YVAL({ min:25, max:90 }),
+      series:[{
+        type:'custom',
+        renderItem:function(params, api){
+          const d = rows[params.dataIndex];
+          const x = api.coord([params.dataIndex, 0])[0];
+          const yl = api.coord([0, d.lo])[1];
+          const yh = api.coord([0, d.hi])[1];
+          const ym = api.coord([0, d.m])[1];
+          return { type:'group', children:[
+            { type:'line', shape:{x1:x, y1:yh, x2:x, y2:yl}, style:{stroke:'#475569', lineWidth:1.6} },
+            { type:'line', shape:{x1:x-6, y1:yh, x2:x+6, y2:yh}, style:{stroke:'#475569', lineWidth:1.6} },
+            { type:'line', shape:{x1:x-6, y1:yl, x2:x+6, y2:yl}, style:{stroke:'#475569', lineWidth:1.6} },
+            { type:'circle', shape:{cx:x, cy:ym, r:4.5}, style:{fill:'#475569'} }
+          ] };
+        },
+        data: rows.map(function(r, i){ return { value:[i, r.m] }; })
+      }]
+    };
+  }
+},
+{
+  id:'forest', cat:'flow', name:'森林图', en:'Forest Plot',
+  tags:['效应量','置信区间','荟萃分析'],
+  desc:'把多个研究的效应量与置信区间排在一张图上。',
+  what:'每行一个研究，方块是效应估计，横线是置信区间，中间常有一条"无效线"。',
+  scene:'荟萃分析、亚组分析、临床试验结果汇总。',
+  read:'横线跨过无效线（OR=1）表示结果不显著；方块越大权重越高。',
+  avoid:'不同研究的量表/人群不可直接比较；必须有明确的无效线。',
+  opt: () => {
+    const rows = [
+      { name:'研究 1', e:0.72, lo:1.05, hi:2.60 },
+      { name:'研究 2', e:1.18, lo:0.85, hi:1.64 },
+      { name:'研究 3', e:1.46, lo:1.02, hi:2.08 },
+      { name:'研究 4', e:1.65, lo:1.28, hi:2.12 },
+      { name:'研究 5', e:1.30, lo:1.12, hi:1.51 }
+    ];
+    return {
+      tooltip:{ trigger:'item', confine:true, backgroundColor:'rgba(255,254,251,.97)', borderColor:'#E7E3DA',
+        textStyle:{fontSize:11, color:'#15171C'},
+        formatter:function(p){ const d = rows[p.dataIndex]; return d.name + '<br/>OR ' + d.e.toFixed(2) + '（' + d.lo.toFixed(2) + '–' + d.hi.toFixed(2) + '）'; } },
+      grid: grid({ left:8, right:16, top:14, bottom:8 }),
+      xAxis: YVAL({ min:0.6, max:2.8, name:'OR', nameGap:16, nameTextStyle:{fontSize:9}, axisLabel:{fontSize:9} }),
+      yAxis: XCAT(rows.map(function(r){ return r.name; }), { inverse:true, axisLabel:{fontSize:9.5, margin:10} }),
+      series:[
+        { type:'lines', coordinateSystem:'cartesian2d', polyline:false, silent:true, symbol:'none',
+          lineStyle:{color:'#EF4444', type:'dashed', width:1},
+          data:[{coords:[[1,-0.5],[1,5.5]]}] },
+        { type:'custom',
+          renderItem:function(params, api){
+            const d = rows[params.dataIndex];
+            const y = api.coord([0, params.dataIndex])[1];
+            const xl = api.coord([d.lo, 0])[0];
+            const xh = api.coord([d.hi, 0])[0];
+            const xe = api.coord([d.e, 0])[0];
+            return { type:'group', children:[
+              { type:'line', shape:{x1:xl, y1:y, x2:xh, y2:y}, style:{stroke:'#15171C', lineWidth:1.4} },
+              { type:'rect', shape:{x:xe-3.5, y:y-3.5, width:7, height:7}, style:{fill:'#15171C', r:1} }
+            ] };
+          },
+          data: rows.map(function(r, i){ return { value:[i, r.e] }; })
+        }
+      ]
+    };
+  }
+},
+{
+  id:'survival', cat:'flow', name:'生存曲线', en:'Kaplan-Meier Curve',
+  tags:['阶梯线','事件时间','医学'],
+  desc:'展示"从起点到发生事件"的时间分布，用阶梯线表达。',
+  what:'横轴是时间，纵轴是尚未发生事件的比例；每发生一次事件，曲线下降一级。',
+  scene:'临床试验、用户流失、设备寿命、订阅续费率。',
+  read:'曲线越缓说明事件发生得越晚；两条曲线分离越大，差异越显著。',
+  avoid:'删失数据必须按 Kaplan-Meier 处理；样本量小时末端曲线极不稳定。',
+  opt: () => ({
+    grid: grid({top:26}), tooltip: TIP(), legend: LEG({data:['对照组','实验组'], top:0}),
+    xAxis: XCAT(['0','3','6','9','12','15','18','21','24'], { axisLabel:{fontSize:9, formatter:'{value}月'} }),
+    yAxis: YVAL({ min:0, max:100, axisLabel:{formatter:'{value}%', fontSize:9} }),
+    series:[
+      { name:'对照组', type:'line', step:'end', symbol:'none', lineStyle:{width:2, color:'#94A3B8'},
+        areaStyle:{opacity:.08, color:'#94A3B8'},
+        data:[100,92,84,76,66,58,48,40,34] },
+      { name:'实验组', type:'line', step:'end', symbol:'none', lineStyle:{width:2, color:'#475569'},
+        areaStyle:{opacity:.08, color:'#475569'},
+        data:[100,97,93,89,84,79,73,68,64] }
+    ]
+  })
+},
+{
+  id:'roc', cat:'flow', name:'ROC 曲线', en:'ROC Curve',
+  tags:['模型评估','TPR/FPR','二分类'],
+  desc:'以假阳性率为横轴、真阳性率为纵轴，衡量分类器的判别能力。',
+  what:'改变阈值会得到一系列 (FPR, TPR) 点，连成曲线；曲线越靠近左上角越好。',
+  scene:'二分类模型比较、阈值选择、类别不平衡问题评估。',
+  read:'看 AUC（曲线下面积）：0.5 是随机猜测，1 是完美；同时比较交叉点。',
+  avoid:'不能只看准确率；类别极度不平衡时 PR 曲线比 ROC 更合适。',
+  opt: () => ({
+    tooltip: TIP(), legend: LEG({data:['模型 A','模型 B','随机猜测'], top:0}),
+    grid: grid({ top:28 }),
+    xAxis: YVAL({ min:0, max:100, name:'FPR %', nameGap:18, nameTextStyle:{fontSize:9} }),
+    yAxis: YVAL({ min:0, max:100, name:'TPR %', nameGap:20, nameTextStyle:{fontSize:9} }),
+    series:[
+      { name:'随机猜测', type:'line', symbol:'none', lineStyle:{type:'dashed', color:'#D8D4CB', width:1.2}, data:[[0,0],[100,100]] },
+      { name:'模型 A', type:'line', smooth:true, symbol:'none', lineStyle:{width:2, color:'#475569'}, data:[[0,0],[8,42],[18,68],[32,84],[55,92],[80,96],[100,100]] },
+      { name:'模型 B', type:'line', smooth:true, symbol:'none', lineStyle:{width:2, color:'#F59E0B'}, data:[[0,0],[16,30],[30,52],[48,68],[70,80],[100,100]] }
+    ]
+  })
+},
+{
+  id:'confusion', cat:'flow', name:'混淆矩阵', en:'Confusion Matrix',
+  tags:['分类诊断','矩阵','评估'],
+  desc:'把预测与真实标签的交叉计数画成热力矩阵。',
+  what:'行是真实类别，列是预测类别，对角线是预测正确的数量。',
+  scene:'多分类模型诊断、错误类型分析、医学筛查结果。',
+  read:'对角线越深越好；非对角线的深色格子就是主要混淆来源。',
+  avoid:'样本不平衡时要看百分比而非绝对数；类别标签顺序要一致。',
+  opt: () => {
+    const labels = ['猫','狗','兔','鸟'];
+    const vals = [
+      [52, 6, 2, 0],
+      [ 7,44, 5, 4],
+      [ 2, 4,38, 6],
+      [ 0, 5, 7,37]
+    ];
+    const data = [];
+    for (let r=0;r<4;r++) for (let c=0;c<4;c++) data.push([c, r, vals[r][c]]);
+    return {
+      tooltip: TIPI(),
+      grid: grid({ left:8, right:8, top:8, bottom:22 }),
+      xAxis: XCAT(labels, { axisLabel:{fontSize:10}, splitArea:{show:true} }),
+      yAxis: XCAT(labels, { inverse:true, axisLabel:{fontSize:10}, splitArea:{show:true} }),
+      visualMap:{ min:0, max:55, show:false, inRange:{ color:['#FFFEFB','#CBD5E1','#64748B','#1E293B'] } },
+      series:[{ type:'heatmap', data:data, label:{ show:true, fontSize:10, color:'#1E293B' },
+        itemStyle:{ borderColor:'#FFFEFB', borderWidth:2, borderRadius:3 } }]
+    };
+  }
+},
+{
+  id:'gauge', cat:'flow', name:'仪表盘', en:'Gauge',
+  tags:['KPI','单值','进度'],
+  desc:'用指针和弧线显示一个指标完成了多少。',
+  what:'圆弧刻度表示量程，指针或进度弧表示当前值，常带目标区间。',
+  scene:'单指标 KPI 展示、实时监控、完成率。',
+  read:'看指针位置与刻度；带红黄绿区间时，直接读落在哪个区间。',
+  avoid:'它只适合单值，多个指标并排会占大量空间；不适合精确比较。',
+  opt: () => ({
+    series:[{ type:'gauge', startAngle:215, endAngle:-35, min:0, max:100,
+      center:['50%','56%'], radius:'82%',
+      progress:{ show:true, width:11, roundCap:true, itemStyle:{ color:'#475569' } },
+      axisLine:{ lineStyle:{ width:11, color:[[1,'#EEEAE2']] } },
+      pointer:{ show:false },
+      axisTick:{ show:false }, splitLine:{ show:false },
+      axisLabel:{ fontSize:9, color:'#9CA3AF', distance:-30 },
+      detail:{ fontSize:22, fontWeight:700, offsetCenter:[0,'42%'], color:'#15171C', formatter:'{value}%' },
+      title:{ fontSize:10, color:'#8A8578', offsetCenter:[0,'62%'] },
+      data:[{ value:72, name:'季度目标完成度' }] }]
+  })
+},
+{
+  id:'tree', cat:'flow', name:'树图 / 树状图', en:'Tree Diagram',
+  tags:['层级结构','分支','组织'],
+  desc:'从根节点向下分叉，表达层级与从属关系。',
+  what:'节点按层级排布，边表示父子关系。常见形态有横向树、纵向树、径向树。',
+  scene:'组织架构、目录结构、决策树、分类体系。',
+  read:'越往右（或越往下）层级越深；同一父节点下的分支是并列关系。',
+  avoid:'节点多时会非常宽，需要折叠；它不表达跨层级的关系（用网络图）。',
+  opt: () => ({
+    tooltip:{ show:false },
+    series:[{ type:'tree', left:6, right:6, top:10, bottom:6,
+      orient:'LR', symbolSize:6, edgeShape:'curve',
+      initialTreeDepth:3, roam:false,
+      label:{ fontSize:8.5, color:'#3A3D45', position:'top', distance:3 },
+      lineStyle:{ color:'#CBD5E1', width:1.2 },
+      itemStyle:{ color:'#475569' },
+      data:[{ name:'公司', children:[
+        { name:'产品', children:[{name:'设计'},{name:'研发'}] },
+        { name:'市场', children:[{name:'品牌'},{name:'投放'}] },
+        { name:'职能', children:[{name:'人力'},{name:'财务'}] }
+      ] }] }]
+  })
+},
+{
+  id:'control', cat:'flow', name:'控制图（SPC）', en:'Control Chart',
+  tags:['过程控制','上下限','质量'],
+  desc:'在时间序列上画出控制上下限，判断过程是否失控。',
+  what:'中心线是均值，上下控制限通常是 ±3σ；点落在限外或出现连续趋势即异常。',
+  scene:'制造业质量监控、服务响应时间、系统稳定性指标。',
+  read:'点出界=异常；连续 7 点上升或下降=趋势异常；贴近中心线也可能异常（分层）。',
+  avoid:'控制限不是规格限；数据必须按合理子组采集，否则会误判。',
+  opt: () => {
+    const data = [];
+    for (let i=0;i<24;i++){
+      data.push(Math.round(100 + Math.sin(i*1.2)*3 + (i===17 ? 11 : 0) + (i===8 ? -9 : 0)));
+    }
+    return {
+      grid: grid({ top:22, bottom:10 }), tooltip: TIP(),
+      xAxis: XCAT(data.map(function(_,i){ return i%3===0 ? ('#'+(i+1)) : ''; }), { axisLabel:{fontSize:9} }),
+      yAxis: YVAL({ min:82, max:120 }),
+      series:[{ type:'line', symbol:'circle', symbolSize:4, lineStyle:{width:1.6, color:'#475569'},
+        itemStyle:{ color:'#475569' }, data:data,
+        markLine:{ symbol:'none', silent:true,
+          label:{ fontSize:8, color:'#B45309', position:'insideEndTop' },
+          data:[
+            { yAxis:109, lineStyle:{color:'#EF4444', type:'dashed', width:1.2}, label:{formatter:'UCL 109'} },
+            { yAxis:100, lineStyle:{color:'#94A3B8', type:'solid', width:1}, label:{show:false} },
+            { yAxis:91, lineStyle:{color:'#EF4444', type:'dashed', width:1.2}, label:{formatter:'LCL 91'} }
+          ] } }]
+    };
+  }
+},
+{
+  id:'pictogram', cat:'flow', name:'象形图', en:'Pictogram',
+  tags:['图标计数','直观','大众传播'],
+  desc:'用小图标重复排列来表示数量，一图=一个单位。',
+  what:'每个图标代表固定数量（如 1 个图标=10 万人），按数量重复排列。',
+  scene:'面向大众的科普、新闻图表、报告摘要，强调直观而非精确。',
+  read:'数图标个数，乘以单位；半图标表示半份。',
+  avoid:'不适合需要精确读数的场合；图标形状差异过大会干扰计数。',
+  opt: () => {
+    const rows = [
+      { name:'已接种', n:82, color:'#1D4ED8' },
+      { name:'未接种', n:18, color:'#E7E3DA' }
+    ];
+    const data = [];
+    for (let r=0;r<2;r++){
+      let count = 0;
+      for (let i=0;i<rows[r].n;i++){
+        data.push({ value:[count%10, r*1.2 + Math.floor(count/10)*0.42, r], itemStyle:{ color:rows[r].color } });
+        count++;
+      }
+    }
+    return {
+      tooltip:{ show:false },
+      grid: grid({ left:2, right:2, top:2, bottom:2 }),
+      xAxis:{ type:'value', min:-0.5, max:9.5, show:false },
+      yAxis:{ type:'value', min:-0.4, max:2.6, inverse:true, show:false },
+      series:[{ type:'scatter', symbol:'circle',
+        symbolSize:9, data:data.map(function(d){ return { value:d.value, itemStyle:d.itemStyle }; }) }]
+    };
+  }
+}
+);
+/* ============================================================
+   8. 渲染与交互
+   ============================================================ */
+(function(){
+  const content = document.getElementById('content');
+  const countEl = document.getElementById('count');
+  const qEl = document.getElementById('q');
+  const modal = document.getElementById('modal');
+  let curCat = 'all', curQ = '', modalChart = null;
+  const charts = new Map();
+  const byId = (id) => CHARTS.filter(function(c){ return c.id === id; })[0];
+
+  /* 地图数据注册（若 assets 中的地图脚本未能自动注册） */
+  try {
+    if (window.echarts && window.CHINA_GEO){
+      echarts.registerMap('china', window.CHINA_GEO);
+    }
+  } catch(e){ /* 地图不可用时其余图表仍正常渲染 */ }
+
+  document.getElementById('stat-charts').textContent = CHARTS.length;
+
+  function cardHTML(item, idx){
+    const cat = CATS.filter(function(c){ return c.id === item.cat; })[0] || CATS[0];
+    const tags = item.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('');
+    return '' +
+      '<article class="card" data-id="'+item.id+'" data-cat="'+item.cat+'" style="--acc:'+cat.accent+'">' +
+        '<div class="card-head">' +
+          '<span class="num">'+String(idx+1).padStart(2,'0')+'</span>' +
+          '<div class="names"><span class="cn">'+item.name+'</span><span class="en">'+item.en+'</span></div>' +
+          '<span class="dot"></span>' +
+        '</div>' +
+        '<p class="desc">'+item.desc+'</p>' +
+        '<div class="chart" id="chart-'+item.id+'"></div>' +
+        '<div class="tags">'+tags+'</div>' +
+        '<span class="zoomhint">点击放大 ↗</span>' +
+      '</article>';
+  }
+
+  CATS.forEach(function(cat){
+    const items = CHARTS.filter(function(c){ return c.cat === cat.id; });
+    if (!items.length) return;
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.id = 'sec-' + cat.id;
+    sec.style.setProperty('--acc', cat.accent);
+    let inner = '' +
+      '<div class="section-head">' +
+        '<span class="no">'+cat.no+'</span>' +
+        '<div class="titles"><h2>'+cat.name+'</h2><span class="en">'+cat.en+'</span></div>' +
+        '<span class="section-count">'+items.length+' 种</span>' +
+      '</div>' +
+      '<p class="section-intro">'+cat.intro+'</p>' +
+      '<div class="grid">';
+    items.forEach(function(item){
+      inner += cardHTML(item, CHARTS.indexOf(item));
+    });
+    inner += '</div>';
+    sec.innerHTML = inner;
+    content.appendChild(sec);
+  });
+
+  /* 懒加载：图表进入视口才初始化，避免一次性创建 61 个实例 */
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      if (el.dataset.init) { io.unobserve(el); return; }
+      el.dataset.init = '1';
+      const id = el.id.replace('chart-', '');
+      const item = byId(id);
+      if (!item) return;
+      try {
+        const chart = echarts.init(el, null, { renderer: 'canvas' });
+        chart.setOption(item.opt());
+        charts.set(id, chart);
+      } catch(err){
+        el.innerHTML = '<span style="font-size:11px;color:#B91C1C">图表渲染失败</span>';
+        console.error(id, err);
+      }
+      io.unobserve(el);
+    });
+  }, { rootMargin: '420px 0px' });
+
+  document.querySelectorAll('.chart').forEach(function(el){ io.observe(el); });
+
+  /* 筛选：分类 + 关键词 */
+  function applyFilter(){
+    let total = 0;
+    document.querySelectorAll('.section').forEach(function(sec){
+      const cards = sec.querySelectorAll('.card');
+      let vis = 0;
+      cards.forEach(function(card){
+        const item = byId(card.dataset.id);
+        if (!item) return;
+        const okCat = (curCat === 'all' || item.cat === curCat);
+        const hay = (item.name + ' ' + item.en + ' ' + item.desc + ' ' + item.tags.join(' ') + ' ' + item.what).toLowerCase();
+        const okQ = (!curQ || hay.indexOf(curQ) > -1);
+        const show = okCat && okQ;
+        card.style.display = show ? '' : 'none';
+        if (show) vis++;
+      });
+      sec.style.display = vis ? '' : 'none';
+      total += vis;
+    });
+    countEl.textContent = total + ' 种';
+  }
+
+  document.getElementById('nav').addEventListener('click', function(e){
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+    chip.classList.add('on');
+    curCat = chip.dataset.cat;
+    applyFilter();
+    if (curCat !== 'all'){
+      const sec = document.getElementById('sec-' + curCat);
+      if (sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+
+  qEl.addEventListener('input', function(){
+    curQ = qEl.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* 弹窗 */
+  function openModal(id){
+    const item = byId(id);
+    if (!item) return;
+    document.getElementById('m-cn').textContent = item.name;
+    document.getElementById('m-en').textContent = item.en + ' · ' + (CATS.filter(function(c){return c.id===item.cat;})[0]||{name:''}).name;
+    document.getElementById('m-what').textContent = item.what;
+    document.getElementById('m-scene').textContent = item.scene;
+    document.getElementById('m-read').textContent = item.read;
+    document.getElementById('m-avoid').textContent = item.avoid;
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function(){
+      if (modalChart){ modalChart.dispose(); modalChart = null; }
+      const el = document.getElementById('m-chart');
+      try {
+        modalChart = echarts.init(el, null, { renderer:'canvas' });
+        modalChart.setOption(item.opt());
+        modalChart.resize();
+      } catch(err){
+        el.innerHTML = '<span style="font-size:12px;color:#B91C1C;padding:20px;display:block">该图形在当前环境渲染失败</span>';
+      }
+    });
+  }
+
+  function closeModal(){
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+    if (modalChart){ modalChart.dispose(); modalChart = null; }
+  }
+
+  content.addEventListener('click', function(e){
+    const card = e.target.closest('.card');
+    if (card) openModal(card.dataset.id);
+  });
+
+  modal.addEventListener('click', function(e){
+    if (e.target.hasAttribute('data-close')) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  let rzTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(function(){
+      charts.forEach(function(c){ try { c.resize(); } catch(e){} });
+      if (modalChart){ try { modalChart.resize(); } catch(e){} }
+    }, 120);
+  });
+})();
+</script>
+</body>
+</html>
